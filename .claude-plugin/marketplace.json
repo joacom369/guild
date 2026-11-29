@@ -4,7 +4,7 @@
     "name": "Joaquín Milanesio"
   },
   "metadata": {
-    "description": "Guild: un gremio de skills para trabajar en cualquier proyecto, con cualquier IA (foreman, provenance, compass, tokenwise, lenses, quarry, assay, kiln, hallmark, herald, foundry, sherpa) y las compañeras de diseño."
+    "description": "Guild: un gremio de skills para trabajar en cualquier proyecto, con cualquier IA (foreman, provenance, compass, tokenwise, lenses, quarry, assay, kiln, reel, hallmark, herald, foundry, sherpa) y las compañeras de diseño."
   },
   "plugins": [
     {
@@ -41,6 +41,15 @@
       "strict": false,
       "skills": [
         "./kiln"
+      ]
+    },
+    {
+      "name": "reel",
+      "description": "Video y motion programático en código MP4, demos de producto de 15–30 s, explicadores y piezas 2.5D/3D (Remotion, HyperFrames, Motion Canvas, Blender MCP y hoja de contacto FFmpeg).",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./reel"
       ]
     },
     {

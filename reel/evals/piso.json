@@ -1,7 +1,7 @@
 {
   "modelo": "sonnet",
   "fecha": "2026-11-29",
-  "description_sha256": "55bcbf138ba9c5ca563770033c0a4c5f9feabf1cf3a0319a8ff74e4c5f69aeb7",
+  "description_sha256": "3eec4c3188e98d11218563b447ac283d7596fd175cb4b8dd62c3ddf06bf39c04",
   "casos": {
     "no-analisis-datos": {
       "tasa": 0.0,

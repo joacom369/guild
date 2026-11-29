@@ -1,7 +1,8 @@
 # Mapa de skills · v1 (estructura objetivo)
 
 Fecha: 2026-10-25, actualizado el 2026-10-28 (adaptador de Grok Bot diseñado y documentado, sin probar; harness de
-autoauditoría) y el 2026-11-23 (adaptador de Google Antigravity, parcialmente probado). Reemplaza a la v0. Se armó con la auditoría ([AUDITORIA.md](AUDITORIA.md)) y las decisiones sobre el
+autoauditoría), el 2026-11-23 (adaptador de Google Antigravity, parcialmente probado) y el 2026-11-29 (oficio `reel`
+para video programático y ampliación UI/micro-detalle en `kiln`/`hallmark`). Reemplaza a la v0. Se armó con la auditoría ([AUDITORIA.md](AUDITORIA.md)) y las decisiones sobre el
 cerebro ([CEREBRO.md](CEREBRO.md)). Marcas:
 - **(existe)**: ya está construido.
 - **(a construir)**: está decidido, falta hacerlo.
@@ -19,7 +20,7 @@ trabajo**, no las herramientas de un lugar.
 | **Gnoseología** | ¿De dónde sale lo que sabemos? | `quarry` y las skills de dominio (las fuentes), y los axiomas 1 y 2 de `provenance` (el origen de cada cifra; lo que falta no es cero) |
 | **Epistemología** | ¿Cuándo algo está probado y con qué nivel? | `provenance` (validación, nivel de cada conclusión) y `hallmark` (el control que lo hace cumplir) |
 | **Metodología** | ¿Por qué camino vamos? | El ciclo de siete fases, `compass` (con qué técnica), `tokenwise` (con quién y a qué costo) y `foundry` (el método para crear métodos nuevos) |
-| **Técnica** | ¿Con qué instrumento? | Los procedimientos y sus scripts: `ficha.py`, `perfil.py`, `corrida.py`, `cifras.py`, `foto_pagina.py`; `assay`, `kiln`, `sherpa` |
+| **Técnica** | ¿Con qué instrumento? | Los procedimientos y sus scripts: `ficha.py`, `perfil.py`, `corrida.py`, `cifras.py`, `foto_pagina.py`, `hoja_contacto.py`; `assay`, `kiln`, `reel`, `sherpa` |
 
 **Las lentes son el pluralismo del método.** Sacan el trabajo de su zona de confort: discuten la bibliografía
 habitual, traen herramientas de otros oficios y estiran el techo. Así el sistema no se acostumbra a lo que ya hace.
@@ -51,7 +52,7 @@ flowchart TD
   F -. convoca .-> FO[Capa 2 · Fábrica<br/>foundry: tareas repetidas → automatizaciones]
   F -. convoca en puntos fijos .-> L[Capa 2 · Lentes<br/>lenses: vago · optimista · creativo · meticuloso<br/>escéptico · innovador · lector]
   P --> D[Capa 3 · Decidir antes de hacer<br/>compass · tokenwise]
-  D --> X[Capa 4 · Procedimientos<br/>quarry · assay · kiln · hallmark · herald]
+  D --> X[Capa 4 · Procedimientos<br/>quarry · assay · kiln · reel · hallmark · herald]
   X --> DOM[Capa 5 · Dominio<br/>skills de conocimiento del ambiente]
   FO -. agrega ramas .-> H[Ramas de foundry<br/>sherpa y las que vengan]
 ```
@@ -64,7 +65,7 @@ flowchart TD
 | 2 · Fábrica | `foundry` | Si una tarea repetida se automatiza y con qué escalón | existe |
 | 2 · Lentes | `lenses` | Las siete maneras de pensar: contratos, puntos fijos, síntesis y registro | existe (2026-10-26) |
 | 3 · Decidir | `compass`, `tokenwise` | Con qué técnica o herramienta; la ficha de delegación (el jefe pide, se aprueba lo que se justifica) | existe |
-| 4 · Procedimientos | `quarry` (+ conectores), `assay`, `kiln` (cualquier entregable; +`impeccable`, `design-taste-frontend`, `dataviz`, las skills de archivos), `hallmark`, `herald` (escribir afuera con permiso); `ponytail` para el código | Los pasos de cada fase, con scripts que fallan | existe (`herald` desde 2026-10-26) |
+| 4 · Procedimientos | `quarry` (+ conectores), `assay`, `kiln` (cualquier entregable; +`impeccable`, `design-taste-frontend`, `dataviz`, las skills de archivos), `reel` (video y motion programático en código), `hallmark`, `herald` (escribir afuera con permiso); `ponytail` para el código | Los pasos de cada fase, con scripts que fallan | existe (`herald` desde 2026-10-26; `reel` desde 2026-11-29) |
 | Ramas | `sherpa` (y las que fabrique `foundry`) | Automatizaciones con su predicción | existe |
 | 5 · Dominio | Las skills de conocimiento de cada trabajo: vocabulario, sistemas, qué fuente es la verdad | El conocimiento del negocio y de sus sistemas | depende del ambiente |
 
@@ -107,6 +108,7 @@ aplica al achicar las skills.
 | Extracción, foto, ficha, perfil | `quarry` | `tokenwise` §7 queda como puntero |
 | Cifras contra salidas, identidades, lectura final, acta, revisor independiente | `hallmark` | `provenance` deja el principio en una línea; `tokenwise` §4 apunta |
 | Dirección visual y pulido de una página | `kiln` (+ compañeras) | — |
+| Video y motion programático (MP4, 2.5D, hoja de contacto) | `reel` | `kiln` construye páginas/tableros; `hallmark` controla cifras si el guion afirma datos |
 | Código mínimo | `ponytail` | — |
 | ESTADO.md: formato | `provenance` (plantilla) | — |
 | ESTADO.md: cuándo se lee y se escribe | `foreman` | `provenance` lo nombra |

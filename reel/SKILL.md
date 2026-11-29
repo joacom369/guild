@@ -6,8 +6,8 @@ description: >
   guion con fuentes verificables, tabla de tomas exacta por frame, producción por pases en Blender MCP o motores web
   (Remotion, HyperFrames, Motion Canvas, Manim, GSAP, Theatre.js), subtítulos Whisper, audio CPU, hoja de contacto FFmpeg
   y bucle de revisión acotada. Usar cuando el usuario pide crear o editar un video, animación por código, lanzamiento
-  audiovisual, reel, Short 2.5D o invoca /reel. No construye páginas web ni tableros (kiln), no analiza cifras (assay) ni
-  controla el rigor de datos (provenance y hallmark).
+  audiovisual, reel, Short 2.5D o invoca /reel. No construye páginas web ni tableros (`kiln`), no analiza cifras (`assay`) ni
+  controla el rigor de datos (`provenance`, `hallmark`).
 argument-hint: "[qué video o animación se produce]"
 license: MIT
 ---
