@@ -16,6 +16,7 @@ desactivar con `--sin-sonda`):
 - controles interactivos tapados en viewport (`elementFromPoint`), targets móviles `< 44×44 px` y controles sin
   nombre accesible en `Accessibility.getFullAXTree`;
 - elementos visibles atascados en `opacity: 0` tanto en render normal como bajo `prefers-reduced-motion: reduce`.
+- en sitios públicos, formularios o widgets complejos, complementar la sonda base con `axe-core` (`dequelabs/axe-core`, MPL-2.0) para contraste automático, *landmarks*, roles ARIA e IDs duplicados.
 
 Con `--interacciones plan.json` (inspirado en `storytold/photocraft`) ejecuta pasos (`click`, `fill`, `focus`, `key`
 con `Escape`/`Tab`/`Enter`/flechas, `wait`) y valida relaciones (`visible`, `hidden`, `changed`, `text_contains`, `attr`,
@@ -45,6 +46,7 @@ Cuando la pantalla tiene controles interactivos, pestañas o escenarios, captura
 4. **Modo privacidad / ocultar montos** si existe (verificando cero fugas de `$` u otros valores monetarios fuera de la clase protegida, incluidos `<text>` de SVG).
 5. **Diálogos abiertos (`<dialog>`)** sin cortes ni trampa de foco.
 6. **Lupa geométrica en SVG/Canvas y estados hover/popover:** comprobar `getBBox()` (`0` textos recortados respecto al `viewBox` y `0` solapamientos), contornos de hover ajustados al píxel sobre el dato real y tooltips/popovers abiertos sin tapar el punto enfocado.
+7. **Puerta de cierre por estados:** donde existen datos dinámicos o pedidos asíncronos, verificar visualmente los cuatro estados (*populated*, *empty*, *loading*, *error*) antes de aprobar.
 
 ## Lo que las pruebas no ven
 

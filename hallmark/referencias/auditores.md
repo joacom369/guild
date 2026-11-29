@@ -60,6 +60,11 @@ propio para ese trabajo, se puede usar, siempre que su encargo respete el contra
 - El contrato de dirección de `kiln` (paso 3) contra lo construido.
 - El piso de `kiln`: 390 px sin scroll horizontal, contraste, foco visible, teclado, estados de carga, vacío y error,
   consola sin errores.
+- Oficio de ingeniería de UI ([`estandar-aaa.md`](../../kiln/referencias/estandar-aaa.md)): foco despejado bajo cabeceras
+  fijas, formularios sin bloqueo de pegado y con error inline/foco al primer fallo, radios concéntricos y transiciones
+  interrumpibles.
+- En sitios públicos o formularios complejos, auditoría `axe-core` o chequeo explícito de contraste/ARIA y de los cuatro
+  estados (*populated*, *empty*, *loading*, *error*).
 - La lista de anti-defaults de `kiln`.
 - Mirado en capturas de escritorio y celular, no en el código.
 

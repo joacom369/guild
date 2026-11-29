@@ -33,6 +33,9 @@ de cada repositorio (las licencias, comprobadas en su archivo LICENSE); se revis
 | `Manim` · ManimCommunity/manim / `Motion Canvas` · motion-canvas/motion-canvas | MIT | Capa 5 (video matemático/explicativo), fuera del catálogo base de páginas web | Referencia o herramienta sólo si el proyecto pide video programático |
 | `TweenJS` · CreateJS/TweenJS / `gifenc` · mattdesl/gifenc | MIT | Sin mantenimiento reciente (push `2023-12-18` y `2024-09-19` al `2026-11-24`) | Nada: usar CSS nativo, `Motion` o `Anime.js` |
 | `Seokwoooo/lucian-uxui` (skill externa) | MIT | Instala ~930 B siempre cargados, compite por disparo con `kiln`/`impeccable` y manda preferir sus bloques sin cambiar el diseño (choca con identidad propia y `DESIGN.md`) | Usar directo el catálogo `Seokwoooo/lucian-uxui-prompt` desde la tabla de primitivas abajo |
+| `emilkowalski/skills` · `jakubkrehel/make-interfaces-feel-better` · `vercel-labs/agent-skills` (`web-design-guidelines`) | MIT (relevado `2026-11-29`) | Compiten por disparo o duplican reglas frente a `kiln`/`impeccable` si se instalan sueltas | Su oficio útil (curvas `ease-out`, interrumpibilidad, radios concéntricos, foco despejado y formularios) ya está absorbido en [estandar-aaa.md](estandar-aaa.md) |
+| `nextlevelbuilder/ui-ux-pro-max-skill` · `uizze.com` (*Anti UI Slop*) · `thinkui.xyz` | MIT / comerciales (relevado `2026-11-29`) | Duplican la entrevista/contrato y compiten con `kiln` + `design-taste-frontend` | El contrato previo (`DESIGN.md`) y la puerta de cierre de los cuatro estados ya viven en `kiln` y [verificacion-y-entrega.md](verificacion-y-entrega.md) |
+| `@beamnxw` (*Motion Engineering por frames*) | Artículo / prompts de referencia (relevado `2026-11-29`) | Capa 5 para videos cortos de lanzamiento, fuera del núcleo web | Guionado frame a frame (`Reveal → Press → Result → Hold → Cut`) y ventanas mínimas de lectura si algún proyecto pide clip demo de 20 s |
 
 ## Catálogo de referencias AAA (identidad propia, *clean-room*)
 
@@ -76,3 +79,9 @@ propia en el contrato del paso 3; nunca se clona el sitio ni se copia código pr
 | `motiondivision/motion` | MIT (React y JS puro; **sólo si CSS nativo no alcanza**) | Física de resortes y transiciones de layout; obligatorio respetar `prefers-reduced-motion` |
 | `juliangarnier/anime` (Anime.js) | MIT (JS puro; **sólo si CSS nativo no alcanza**) | *Timelines*, *staggers* y animación SVG compleja sin React; obligatorio respetar `prefers-reduced-motion` |
 | `Seokwoooo/lucian-uxui-prompt` ([`lucianlabs.dev/uxui-prompt`](https://lucianlabs.dev/uxui-prompt/)) | MIT (**HTML/CSS/JS puro, sin dependencias**; 480 elementos con teclado, touch y `prefers-reduced-motion`) | Consultar bajo demanda la API estática (`https://lucianlabs.dev/uxui-prompt/api/v1/en/catalog.tsv`, `e/<ID>.txt` y `tokens.css`, espejo en `raw.githubusercontent.com/Seokwoooo/lucian-uxui-prompt/main/api/v1/en/`) sin inventar IDs. Al portar: conservar el comentario `MIT`, remapear `var(--ux-*)` a los tokens `:root` del proyecto, anular `.ux { font-family: inherit }`, quitar anchos fijos de galería para `390 px` y validar con `foto_pagina.py --estricto` |
+| `lucide-icons/lucide` | ISC | Alternativa limpia de íconos SVG a `tabler-icons` (compatible con HTML puro y React) |
+| `floating-ui/floating-ui` | MIT | Anclaje de tooltips y popovers complejos cuando CSS Anchor Positioning no alcanza |
+| `clauderic/dnd-kit` | MIT | Arrastrar y reordenar accesible en apps React (en HTML puro usar Pointer Events nativos) |
+| `davidjerleke/embla-carousel` | MIT | Galería deslizable liviana sólo si el brief exige un carrusel real |
+| `dequelabs/axe-core` | MPL-2.0 | Auditoría WCAG/ARIA automatizada complementaria en sitios públicos o formularios complejos |
+| `penpot/penpot` | MPL-2.0 | Prototipado abierto alternativo a Figma cuando hace falta wireframe clicable antes del código |
