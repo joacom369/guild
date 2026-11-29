@@ -34,6 +34,8 @@ crédito, una tipografía con carácter, el contenido mismo.
 - Badges promocionales de relleno (`NEW`, `POPULAR`, `Since YYYY` sobre fotos) y CTAs duplicados con la misma intención en la misma página (2026-11-24).
 - Grilla Bento uniforme (2×2 tarjetas blancas con píldora arriba a la derecha, `<input type="range">` nativos y gráficos pasivos desconectados) cuando el dominio admite un instrumento unificado o un objeto propio (2026-11-25).
 - Gráficos pasivos con leyenda lejana, barras planas sin desglose y tooltips de una sola cifra suelta cuando el tablero pide micro-instrumentos precisos, etiquetas directas y popovers sincronizados (2026-11-26).
+- Curvas `ease-in` en entradas de UI, `transition: all`, popovers que escalan desde `scale(0)` sin `transform-origin`, o radios desalineados entre contenedor padre y tarjeta hija (2026-11-29).
+- Formularios que bloquean el pegado (`onPaste`), muestran errores genéricos lejos del campo o dejan cabeceras fijas tapando el foco de teclado (2026-11-29).
 
 ## El método
 

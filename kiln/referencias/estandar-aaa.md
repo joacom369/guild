@@ -26,10 +26,31 @@ direcciones de `design-taste-frontend`: acá viven el **código**, los **widgets
   para cifras, `text-wrap: balance` en títulos / `text-wrap: pretty` en párrafos, y `color-mix()` sobre tokens definidos en `:root`.
 - **Movimiento sin degradar el render:** animar sólo propiedades compuestas (`transform`, `opacity`, `clip-path`, `filter`)
   con curvas `ease-out` exponenciales (`cubic-bezier(0.22, 1, 0.36, 1)`) y respuesta táctil al presionar (`scale(0.97)`
-  en `:active`).
+  en `:active`). En entradas y popovers, `ease-out` de `150–250 ms` para micro-interacciones y `250–350 ms` para
+  paneles o *drawers* (nunca `ease-in` al entrar ni `transition: all`); anclar `transform-origin` al disparador con
+  `scale(0.95 → 1)` (nunca `scale(0)`). Toda transición debe ser **interrumpible** a mitad de vuelo, y las acciones
+  repetitivas de alta frecuencia (navegación por teclado, filtros rápidos, orden de tablas) van en `0` o `≤ 100 ms`.
+- **Geometría, superficies y foco despejado:** cuidar radios concéntricos (`radio_exterior = radio_interior + padding`),
+  alineación óptica por sobre la geométrica en íconos, flechas y *badges*, expansión del área táctil (`≥ 44×44 px`) con
+  pseudo-elemento `::after` sin romper el ritmo visual, y bordes/sombras sutiles en capas semitransparentes donde hay
+  elevación. Calibrar `scroll-margin-top` / `scroll-padding-top` al alto de cabeceras o barras fijas para que nunca
+  tapen un elemento con `:focus-visible`, y usar `:focus-within` en controles compuestos.
 - **Movimiento reducido seguro:** toda animación de entrada bajo `@media (prefers-reduced-motion: reduce)` tiene que
   anular traslaciones y tiempos manteniendo **`opacity: 1` y visibilidad completa**; ninguna sección puede quedar atrapada
   en `opacity: 0`.
+
+## 2b. Formularios y entrada de producción
+
+- **Etiquetas y objetivo compartido:** cada control lleva `<label>` explícito (o `aria-label` cuando es barra compacta);
+  checkboxes y radios comparten un único *hit target* con su etiqueta, sin zonas muertas entre cuadro y texto.
+- **Semántica del campo y pegado libre:** declarar `type` específico (`email`, `tel`, `url`, `number`), `inputmode`,
+  `autocomplete` y `name`; apagar corrector ortográfico (`spellcheck="false"`) en emails, códigos, tokens y usuarios.
+  **Nunca bloquear `paste`** (`onPaste` con `preventDefault` prohibido). En *placeholders*, usar elipsis real (`…`) y
+  un ejemplo concreto de formato.
+- **Envío, errores y salida:** mantener el botón de envío habilitado hasta disparar el pedido y mostrar estado de carga
+  inline conservando el ancho y la etiqueta del botón; mostrar validaciones inline pegadas al campo correspondiente y
+  mover el foco al **primer campo inválido** al fallar el envío; avisar con `beforeunload` si hay cambios sin guardar en
+  formularios largos.
 
 ## 3. Widgets y gadgets interactivos reales
 
