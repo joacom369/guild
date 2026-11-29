@@ -23,7 +23,7 @@ con `Escape`/`Tab`/`Enter`/flechas, `wait`) y valida relaciones (`visible`, `hid
 `focused`, `count_min`). Con `--estricto`, cualquier defecto o fallo de interacción devuelve código `1`.
 
 Leé las dos capturas y el informe, anotá todo lo que falla, corregilo en un lote y confirmá con una
-ronda más como máximo.
+ronda más como máximo. Al precisar defectos visuales para corregir sin romper lo aprobado, usá cuatro campos: `WHERE` (sección/viewport) · `PROBLEM` · `CHANGE` · `KEEP`.
 
 Qué mirar en las capturas:
 - ¿Se cumple el contrato? (modo, paleta, estructura, figura dominante).

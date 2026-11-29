@@ -1,0 +1,27 @@
+{
+  "modelo": "sonnet",
+  "fecha": "2026-11-29",
+  "description_sha256": "55bcbf138ba9c5ca563770033c0a4c5f9feabf1cf3a0319a8ff74e4c5f69aeb7",
+  "casos": {
+    "no-analisis-datos": {
+      "tasa": 0.0,
+      "corridas": 0,
+      "sha256": "cec7fe3d8de8bdf8d33d6e7ef3c10491375bf773e45a928bbba3636b25d9114d"
+    },
+    "no-landing-web": {
+      "tasa": 0.0,
+      "corridas": 0,
+      "sha256": "259777556b03a08afcd06b27cf9b8d63eff015753f48749f4d4ac6dafa060786"
+    },
+    "si-short-25d": {
+      "tasa": 0.0,
+      "corridas": 0,
+      "sha256": "839ecb703ac3c90ed8e5b322bb185e1278e7a8add726c8a3e22fd325429394cf"
+    },
+    "si-video-demo": {
+      "tasa": 0.0,
+      "corridas": 0,
+      "sha256": "7a92202875491d2f95e7ad84e506e2d542bcde3a930a1bbdd44135d5236b5706"
+    }
+  }
+}

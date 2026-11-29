@@ -19,7 +19,7 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 
 RAIZ = Path(__file__).parent
-PROPIAS = ["kiln", "provenance", "tokenwise", "compass", "quarry", "assay", "hallmark", "foundry", "sherpa", "foreman", "lenses", "herald"]
+PROPIAS = ["kiln", "reel", "provenance", "tokenwise", "compass", "quarry", "assay", "hallmark", "foundry", "sherpa", "foreman", "lenses", "herald"]
 MINIMO = 3  # corridas por caso para medir o controlar una tasa
 TEXTO_SHA = {".md", ".py", ".json", ".txt", ".sh", ".yml", ".yaml", ".html", ".css", ".js"}
 

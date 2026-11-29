@@ -10,7 +10,7 @@
 | 2 Decidir método | `compass` + `tokenwise` | La pregunta | Veredicto de técnica (aplica, no aplica, todavía no) y plan de trabajo con su costo | **Siempre**: el método lo decide el usuario |
 | 3 Extraer | `quarry` | Qué datos y de dónde | Carpeta con la foto, `FICHA.json` y el perfil | Antes de una extracción grande |
 | 4 Analizar | `assay` (con los axiomas de `provenance`) | Foto verificada y veredicto | Carpeta de corrida con `CORRIDA.json`, intentos contados | Si un supuesto cae o el diagnóstico falla |
-| 5 Construir | `kiln` · `dataviz` · `ponytail` | Las salidas | El entregable (página, informe, planilla) | En la dirección visual |
+| 5 Construir | `kiln` · `reel` · `dataviz` · `ponytail` | Las salidas | El entregable (página, video, informe, planilla) | En la dirección visual |
 | 6 Verificar | `hallmark` | Entregable y salidas | Acta: sale, sale con observaciones o no sale | Si no sale: entregar igual lo decide el usuario |
 | 7 Registrar | `provenance` (plantillas) + `foreman` | Acta y decisiones | ESTADO.md (una línea por tramo durante el trabajo, ordenado al cerrar) y la entrega (conclusión, opciones, lo que no se sabe) | — |
 
@@ -20,6 +20,7 @@
 |---|---|---|
 | Análisis con cifras que sostienen una decisión | 1 a 7 | Evaluar una inversión, un informe de resultados |
 | Página o tablero sin cifras propias | 1, 5 y la lectura de la 6 | Landing, rediseño |
+| Video o animación programática (`reel`) | 1 (fuentes si cita datos), 2 (si hay duda de formato), 5 (`reel`) y 6 (si afirma cifras) | Clip de lanzamiento, explicador o Short 2.5D |
 | Página o tablero con cifras | 1, 2 (¿hace falta?), 3 si hay que sacar datos, 4, 5, 6 completa | Tablero comercial |
 | Investigación o relevamiento | 1, 2 (`tokenwise` si se reparte), 3, 6, 7 | Relevar proveedores de un país |
 | Cambio de código | `ponytail` + las pruebas del proyecto | Arreglar un error |
