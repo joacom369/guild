@@ -42,6 +42,7 @@ MIN_CONTENIDO_VENTANA = 4
 # Un token entra al solape si aparece en pocas descriptions (no es muletilla del gremio).
 DF_MAX = 3
 MIN_TOKENS_AVISO = 2
+MAX_BYTES_INDICE = 18000
 # El paso dinámico: cuántas veces tiene que repetirse un hecho para proponerlo.
 REPETICION_PEDIDO = 3
 REPETICION_FALTA = 2
@@ -614,6 +615,19 @@ def metrica_indice(raiz, skills):
     )
 
 
+def presupuesto_indice(raiz, skills):
+    agentes = raiz / "AGENTS.md"
+    agentes_bytes = len(agentes.read_text(encoding="utf-8").encode("utf-8")) if agentes.exists() else 0
+    activas = [s for s in skills if not s["solo_por_nombre"]]
+    total_bytes = agentes_bytes + sum(len(s["description"].encode("utf-8")) for s in activas)
+    if total_bytes > MAX_BYTES_INDICE:
+        return [Hallazgo(
+            "aviso", "presupuesto", "índice siempre cargado",
+            f"{total_bytes} B supera el techo recomendado de {MAX_BYTES_INDICE} B; achicar descriptions o AGENTS.md",
+        )]
+    return []
+
+
 def auditar(raiz, solo_versionadas=False):
     raiz = Path(raiz)
     skills = cargar_skills(raiz, solo_versionadas=solo_versionadas)
@@ -631,6 +645,7 @@ def auditar(raiz, solo_versionadas=False):
     hallazgos.extend(piso_faltante(skills))
     hallazgos.extend(dueños(raiz, skills))
     hallazgos.extend(indice(raiz, skills))
+    hallazgos.extend(presupuesto_indice(raiz, skills))
     return skills, hallazgos
 
 
@@ -1075,6 +1090,9 @@ def autoprueba():
         espera("[aviso] índice solapado: beta × gamma", "momentos del índice")
         if "ponytail" in texto and "[aviso] dueño: ponytail" in texto:
             fallo.append("ponytail está en la lista de externos y no debería avisarse")
+        (raiz / "AGENTS.md").write_text(("a " * (MAX_BYTES_INDICE // 2 + 200)) + "\n", encoding="utf-8")
+        if not any(h.tipo == "presupuesto" for h in presupuesto_indice(raiz, skills)):
+            fallo.append("presupuesto_indice no detectó exceso sobre MAX_BYTES_INDICE")
         try:
             import yaml  # noqa: F401
         except ImportError:

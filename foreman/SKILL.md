@@ -68,7 +68,7 @@ el para qué y el cómo se arma el trabajo. Las reglas de contenido son de las s
   son medio estado (traspasos, decisiones, revisiones, el historial de cambios), proponé armarlo desde ellos. En modo
   `charla` se **ofrece**, no se crea; en los otros modos se crea al terminar el primer tramo si el trabajo puede durar
   más de una sesión.
-- Mirá el buzón y el registro de automatizaciones. Si hay ideas nuevas o una medición vencida, avisá en **una
+- Mirá el buzón y el registro de automatizaciones. Si el entorno tiene `scripts/pulso.py` (o el hook de inicio ya lo corrió), usá esa lectura en lugar de recorrer las tablas a mano; si hay ideas nuevas o una medición vencida, avisá en **una
   línea**: «Hay 3 ideas nuevas en el buzón y vence la medición de una automatización; ¿lo vemos al final?».
 
 ### 2. Leer el pedido y elegir el modo
@@ -123,7 +123,7 @@ ordena, no reconstruye.
 
    No se inventa otro formato de control.
 2. **ESTADO.md** ordenado: «Dónde estamos» al día a partir de los tramos, decisiones con antes, ahora y por qué,
-   pendientes y lecciones de método.
+   pendientes y lecciones de método. En tramos de trabajo sobre un proyecto, corré `python scripts/pulso.py --cierre --proyecto <ruta> --estricto` antes de dar por cerrado el tramo.
 3. **El buzón:** ideas de mejora que aparecieron, cada una con fecha, área y por qué importa; las descartadas, con su
    motivo, para no volver a proponerlas sin un hecho nuevo.
 4. **Posdata:** lo que no fue urgente. Si se vio una tarea repetida, la propuesta de llevarla a `foundry`.
@@ -134,7 +134,7 @@ ordena, no reconstruye.
 fases las ejecutan:
 - `provenance` (plantear, concluir y registrar);
 - `compass` (decidir la técnica) con `tokenwise` (el costo y la ficha de delegación);
-- `quarry` (extraer), `assay` (analizar), `kiln` (construir cualquier entregable), `hallmark` (verificar).
+- `quarry` (extraer), `assay` (analizar), `kiln` (construir cualquier entregable) o `reel` (video programático), `hallmark` (verificar).
 
 Fuera del ciclo: `lenses` en sus puntos fijos, `herald` para toda escritura externa y `sherpa` para ponerse al día.
 Las ramas nuevas las fabrica `foundry`. Las reglas y las skills de dominio del ambiente mandan sobre todas.

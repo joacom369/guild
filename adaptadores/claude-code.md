@@ -19,7 +19,7 @@ Si `~/.claude/skills` ya existe, clonar aparte y copiar las carpetas.
 /plugin install foreman@guild
 ```
 
-Igual para `provenance`, `compass`, `tokenwise`, `lenses`, `herald`, `quarry`, `assay`, `kiln`, `hallmark`, `foundry`, `sherpa`,
+Igual para `provenance`, `compass`, `tokenwise`, `lenses`, `herald`, `quarry`, `assay`, `kiln`, `reel`, `hallmark`, `foundry`, `sherpa`,
 `impeccable` y `design-taste-frontend`. Desde la versión 2.1.275 también sirve
 `/plugin install <skill> --marketplace joacom369/guild`. El repositorio es privado: la PC necesita acceso a GitHub
 con la cuenta que tiene permiso (por ejemplo, `gh auth login`).
@@ -51,26 +51,26 @@ Un bloque corto que nombre cada oficio y su momento. Por ejemplo:
 - Empezar, retomar o cerrar un proyecto: `foreman`.
 ```
 
-## Hook de inicio de sesión (opcional, sin probar)
+## Hook de inicio de sesión y guardias
 
-No está instalado ni probado dentro de `settings.json`; sólo se probó el comando suelto. Para que `foreman` avise del buzón al abrir cada sesión, en `~/.claude/settings.json`:
+Para que `foreman` avise del buzón y mediciones vencidas al abrir cada sesión y proteja secretos en `PreToolUse`, se usan [`foreman/scripts/pulso.py`](../foreman/scripts/pulso.py) y [`ejemplos/hooks/guardia_secretos.py`](ejemplos/hooks/guardia_secretos.py) en `~/.claude/settings.json`:
 
 ```json
 {
   "hooks": {
     "SessionStart": [
-      { "hooks": [ { "type": "command",
-        "command": "python -c \"import pathlib,sys;sys.stdout.reconfigure(encoding='utf-8');p=pathlib.Path.home()/'.foreman'/'IDEAS.md';n=sum('| nueva |' in l for l in p.read_text(encoding='utf-8').splitlines()) if p.exists() else 0;print(f'foreman: hay {n} ideas nuevas en el buzón') if n else None\"" } ] }
+      { "hooks": [ { "type": "command", "command": "python ~/.claude/skills/foreman/scripts/pulso.py --hook-claude" } ] }
+    ],
+    "PreToolUse": [
+      { "matcher": "Read|Edit|Write|Bash", "hooks": [ { "type": "command", "command": "python ~/.claude/skills/adaptadores/ejemplos/hooks/guardia_secretos.py" } ] }
     ]
   }
 }
 ```
 
-## Hooks por proyecto (`PreToolUse` y `PostToolUse`, *opt-in*)
+## Hooks por proyecto (`PostToolUse`, *opt-in*)
 
-Sin instalar salvo que el proyecto lo pida. En `.claude/settings.json` del proyecto se pueden agregar dos guardias deterministas:
-- **`PreToolUse` (`Read|Edit|Write|Bash`):** bloquear acceso a secretos (`.env`, `token.json`, `client_secret*.json`) y archivos protegidos antes de correr la herramienta.
-- **`PostToolUse` (`Edit|Write`):** correr `format` / `lint` / `typecheck` tras cada edición para detectar roturas al instante sin depender de la memoria del modelo.
+En `.claude/settings.json` del proyecto se puede sumar [`ejemplos/hooks/chequeo_rapido.py`](ejemplos/hooks/chequeo_rapido.py) en `PostToolUse` (`Edit|Write`) para validar sintaxis `.py`, `.js` y `.json` al instante tras cada edición.
 
 ## Conectores con la cuenta del usuario
 
