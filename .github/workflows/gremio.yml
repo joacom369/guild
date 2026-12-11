@@ -45,6 +45,13 @@ jobs:
       - name: Autoprueba del corrector
         run: python3 foundry/scripts/corregir_gremio.py --autoprueba
 
+      - name: Autopruebas harness foreman y E2E
+        run: |
+          python3 foreman/scripts/pulso.py --autoprueba
+          python3 adaptadores/ejemplos/hooks/guardia_secretos.py --autoprueba
+          python3 adaptadores/ejemplos/hooks/chequeo_rapido.py --autoprueba
+          python3 foundry/scripts/eval_e2e.py
+
       - name: Corregir enlaces del índice
         if: github.event_name != 'push' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
         run: python3 foundry/scripts/corregir_gremio.py --aplicar

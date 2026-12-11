@@ -6,7 +6,7 @@ El núcleo no nombra a Antigravity ni copia sus límites de concurrencia o pools
 
 ## Instalar
 
-- **Global (probado):** copiar las carpetas de los oficios propios (`foreman`, `provenance`, `compass`, `tokenwise`, `lenses`, `quarry`, `assay`, `kiln`, `hallmark`, `herald`, `foundry`, `sherpa`) en `~/.gemini/config/skills/<oficio>/`, excluyendo `evals/` y `__pycache__/` (mismo criterio que [`../empaquetar.py`](../empaquetar.py)). Antigravity las descubre automáticamente al siguiente turno.
+- **Global (probado):** copiar las carpetas de los oficios propios (`foreman`, `provenance`, `compass`, `tokenwise`, `lenses`, `quarry`, `assay`, `kiln`, `reel`, `hallmark`, `herald`, `foundry`, `sherpa`) en `~/.gemini/config/skills/<oficio>/`, excluyendo `evals/` y `__pycache__/` (mismo criterio que [`../empaquetar.py`](../empaquetar.py)). Antigravity las descubre automáticamente al siguiente turno.
 - **Por proyecto (documentado):** `.agents/skills/` o `skills.json` en la raíz del repositorio.
 - **Reglas siempre activas (documentado):** `GEMINI.md` o `AGENTS.md` jerárquicos (límite de **24.000 bytes** por archivo y presupuesto agregado de **20.000 tokens**; las reglas que superan el presupuesto se degradan a punteros de ruta).
 - **Plugins (documentado):** alternativa para empaquetar oficios + reglas + MCP en `~/.gemini/config/plugins/<nombre>/plugin.json`. Nunca editar `~/.gemini/config/config.json` a mano.
@@ -91,7 +91,7 @@ Para evitar *context rot* en sesiones largas sin perder reglas activas:
 
 ## Hook de inicio de sesión (opcional)
 
-Para que Antigravity avise al abrir una sesión si hay ideas nuevas en `~/.foreman/IDEAS.md`, se puede declarar en `hooks.json` usando esquema plano en `SessionStart` (instalado en `~/.gemini/config/hooks.json` y validado con dry-run local; pendiente confirmar en el arranque de un chat nuevo):
+Para que Antigravity avise al abrir una sesión si hay ideas activas/propuestas en `~/.foreman/IDEAS.md` o mediciones vencidas en `AUTOMATIZACIONES.md`, se delega en `foreman/scripts/pulso.py --hook-antigravity` dentro de `~/.gemini/config/hooks.json`:
 
 ```json
 {
@@ -99,7 +99,7 @@ Para que Antigravity avise al abrir una sesión si hay ideas nuevas en `~/.forem
     "SessionStart": [
       {
         "type": "command",
-        "command": "python -c \"import json,pathlib,sys;sys.stdout.reconfigure(encoding='utf-8');p=pathlib.Path.home()/'.foreman'/'IDEAS.md';n=sum(any(t in l.lower() for t in ('| nueva |','| pendiente |')) for l in p.read_text(encoding='utf-8').splitlines()) if p.exists() else 0;print(json.dumps({'injectSteps':[{'systemMessage':{'systemMessage':f'foreman: hay {n} ideas nuevas/pendientes en el buzón'}}]} if n else {}, ensure_ascii=False))\"",
+        "command": "python C:\\Users\\Joaquin\\.claude\\skills\\foreman\\scripts\\pulso.py --hook-antigravity",
         "timeout": 10
       }
     ]
@@ -109,24 +109,24 @@ Para que Antigravity avise al abrir una sesión si hay ideas nuevas en `~/.forem
 
 ## Hooks por proyecto (`PreToolUse` y `PostToolUse`, *opt-in*)
 
-A diferencia de `SessionStart` (lista plana), `PreToolUse` y `PostToolUse` usan estructura **agrupada** (`matcher` con nombre de herramienta + arreglo `hooks`) en `.agents/hooks.json` dentro de un proyecto, siempre *opt-in* (se activan solo si el usuario los habilita):
-- **`PreToolUse`:** bloquear lectura/edición de secretos (`.env`, `token.json`, `client_secret*.json`) y archivos protegidos antes de ejecutar la herramienta.
-- **`PostToolUse`:** correr `format` / `lint` / `typecheck` determinista tras editar archivos.
+A diferencia de `SessionStart` (lista plana), `PreToolUse` y `PostToolUse` usan estructura **agrupada** (`matcher` con nombre de herramienta + arreglo `hooks`). Los scripts reutilizables viven en `adaptadores/ejemplos/hooks/` (`guardia_secretos.py` y `chequeo_rapido.py`):
+- **`PreToolUse` (`guardia_secretos.py`):** bloquea lectura/edición de secretos (`.env`, `token.json`, `client_secret*.json`, llaves privadas) y comandos destructivos antes de ejecutar la herramienta.
+- **`PostToolUse` (`chequeo_rapido.py`):** corre `py_compile` / `node --check` / validación JSON tras editar archivos.
 
 ```json
 {
   "guardia-y-calidad": {
-    "enabled": false,
+    "enabled": true,
     "PreToolUse": [
       {
         "matcher": "read_file|edit_file|write_file|run_command",
-        "hooks": [{ "type": "command", "command": "python scripts/check_protected.py", "timeout": 10 }]
+        "hooks": [{ "type": "command", "command": "python adaptadores/ejemplos/hooks/guardia_secretos.py", "timeout": 10 }]
       }
     ],
     "PostToolUse": [
       {
         "matcher": "edit_file|write_file",
-        "hooks": [{ "type": "command", "command": "python scripts/check_code.py", "timeout": 15 }]
+        "hooks": [{ "type": "command", "command": "python adaptadores/ejemplos/hooks/chequeo_rapido.py", "timeout": 15 }]
       }
     ]
   }

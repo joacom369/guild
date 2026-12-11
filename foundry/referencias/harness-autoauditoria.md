@@ -101,7 +101,9 @@ Cuando un caso de `evals/piso.json` queda bajo el piso deseado (por ejemplo `pro
 ## Análisis de errores y suite E2E (opt-in)
 
 - **Análisis de errores sobre sesiones reales:** pide permiso previo al usuario declarando qué sesiones se leerán y el costo estimado (`foreman` regla 6). Se revisa una muestra acotada de fallas, se clasifican las causas concretas en categorías binarias (pasa / falla, nunca escalas blandas 1–5) y las fallas repetidas se convierten en reglas o casos de prueba propuestos en `IDEAS.md`.
-- **Suite E2E `quarry → assay → hallmark` (sólo *opt-in*):** evalúa que las skills no sólo disparen, sino que ejecuten completas sin perder trazabilidad. Nunca corre en cada push ni en CI por costo en tokens/USD; antes de correrla se estima el consumo con `tokenwise`. Sobre una carpeta fixture, un evaluador determinista en Python verifica: existencia y hash válido de `FICHA.json`, `CORRIDA.json`, salida 0 de `cifras.py` (0 huérfanas) y acta final de `hallmark`, puntuando **éxito determinista (`pass^k` con `k = 3`), tokens y turnos** antes de conservar cualquier cambio del harness.
+- **Suite E2E determinista (`foundry/scripts/eval_e2e.py`):** prueba sin gasto de tokens la cadena `quarry` (`ficha.py`) → `assay` (`corrida.py`) → `hallmark` (`cifras.py`, 0 huérfanas + rechazo de cifra inventada) → `foreman` (`pulso.py --cierre --estricto`). Corre en CI junto con `--autoprueba` de `pulso.py`, `guardia_secretos.py` y `chequeo_rapido.py`.
+- **Rúbricas conductuales de `foreman` (`foreman/evals/conducta/`):** escenarios binarios (corte `herald` bajo «vía libre», retorno tras `hallmark` «no sale», cierre con matriz de decisiones, corte de método sin vía libre) para revisar comportamiento sin inflar el costo diario.
+- **Presupuesto del índice siempre cargado (`auditar_gremio.py`):** además de medir bytes/tokens de `AGENTS.md` + `description` activas, emite aviso si supera `18.000 B`.
 
 ## Qué queda a mano
 
