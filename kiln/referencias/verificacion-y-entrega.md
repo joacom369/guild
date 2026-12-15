@@ -16,7 +16,7 @@ desactivar con `--sin-sonda`):
 - controles interactivos tapados en viewport (`elementFromPoint`), targets móviles `< 44×44 px` y controles sin
   nombre accesible en `Accessibility.getFullAXTree`;
 - elementos visibles atascados en `opacity: 0` tanto en render normal como bajo `prefers-reduced-motion: reduce`.
-- en sitios públicos, formularios o widgets complejos, complementar la sonda base con `axe-core` (`dequelabs/axe-core`, MPL-2.0) para contraste automático, *landmarks*, roles ARIA e IDs duplicados.
+- en sitios públicos, formularios o widgets complejos (*opt-in* si el proyecto ya tiene Node/Playwright), complementar la sonda base de `foto_pagina.py` con **Playwright ARIA Snapshots** (`toMatchAriaSnapshot()`) para validar la jerarquía semántica en YAML legible y **`@axe-core/playwright`** (`dequelabs/axe-core`, MPL-2.0) para contraste WCAG 2.2 AA automático, *landmarks*, roles ARIA e IDs duplicados.
 
 Con `--interacciones plan.json` (inspirado en `storytold/photocraft`) ejecuta pasos (`click`, `fill`, `focus`, `key`
 con `Escape`/`Tab`/`Enter`/flechas, `wait`) y valida relaciones (`visible`, `hidden`, `changed`, `text_contains`, `attr`,
