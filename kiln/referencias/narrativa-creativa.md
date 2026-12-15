@@ -43,3 +43,12 @@ En informes escritos, presentaciones o PDFs que comunican análisis cuantitativo
 - **Escenario, nunca profecía:** las perillas y celdas simuladas se rotulan como `escenario`, distinguiéndolas de datos `observados` o `calculados`.
 - **Estados extremos honestos:** el cero, el déficit y el dato ausente se dibujan explícitamente sin falsos porcentajes negativos ni pisos cortados sin aviso.
 - **Código mínimo:** preferir SVG, CSS y JavaScript nativos antes que librerías de gráficos pesadas si no hacen falta.
+
+## 6. Experiencias espaciales y dioramas acoplados a datos (patrón «La Travesía»)
+
+Cuando una entrega interactiva (portfolio, atlas, simulador complejo) pide ir más allá de láminas separadas:
+
+1. **Metáfora espacial unificadora:** reemplazar la grilla de tarjetas por un recorrido continuo con lenguaje material consistente (papel, tinta, acento), donde cada problema tiene su propio diorama físico o geométrico.
+2. **3D/WebGL acoplado a la ciencia, nunca decorativo:** el control en pantalla mueve parámetros reales o modelos calculados (puente bidireccional entre el cálculo y la escena) y rotula explícito *escenario ilustrativo* frente a *modelo teórico*.
+3. **Interfaz tri-modal sin fricción:** alternar en un clic entre *recorrido continuo*, *split diorama + estudio profundo* e *inspección 3D pura / lectura expandida*, respetando siempre `prefers-reduced-motion` y fallback claro si falta aceleración WebGL2.
+4. **Compilación *fail-fast* de integridad:** registrar SHA-256 de las piezas embebidas para detectar desfasajes en hooks y fallar la compilación si una clave traducida o de texto dejó de coincidir.

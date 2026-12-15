@@ -51,6 +51,7 @@ Fuera de estos puntos no se despliegan: una lente en cada paso es ruido y gasta.
   «Como soy vago, …».
 - Una propuesta concreta, con lo que exige y su riesgo principal.
 - Si la lente no tiene nada útil que decir en este caso, lo dice en una línea. No se rellena.
+- **Ruptura de formato (anti-promedio):** en decisiones grandes de diseño, arquitectura o producto, al menos una propuesta del `creativo` o del `innovador` debe romper el formato esperado (cambiar la metáfora estructural o traer un enfoque de otra disciplina); pasa luego por el `escéptico` y el `meticuloso` para comprobar viabilidad y rigor.
 
 **En el mismo turno o como agentes.** Por defecto, cada lente es un bloque aparte en el mismo turno: es lo barato y
 alcanza en lo chico. Como agentes separados (no se contaminan entre sí, que es el punto) cuando la decisión es grande;

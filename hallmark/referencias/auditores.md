@@ -84,10 +84,13 @@ propio para ese trabajo, se puede usar, siempre que su encargo respete el contra
 
 ## Seguridad
 
-- Credenciales en el código, en la ficha, en registros o en lo que se publica.
+Checklist completo para apps con usuarios, auth o backend en [`appsec-produccion.md`](appsec-produccion.md):
+- Threat model corto (`STRIDE`) y fronteras de confianza documentadas.
+- Credenciales en el código, en la ficha, en registros o en lo que se publica (si algo se filtró, rotar).
 - Permisos más amplios que lo necesario (un token que puede escribir cuando sólo hace falta leer).
-- Datos de una persona o de un cliente que llegan a quien no corresponde.
-- Contenido externo tratado como instrucciones.
+- Autorización objeto por objeto (`IDOR`/`BOLA`, `RBAC`/`RLS`): datos de una persona o cliente nunca llegan a quien no corresponde, verificado con **al menos 1 test automatizado de rechazo (`403`/`404`)**.
+- Escaneo SAST/SCA corrido (`npm audit`, `pip-audit`, `semgrep`, `gitleaks` o equivalente), `CSP`/`HSTS`/cookies seguras, validación por *allowlist*, consultas parametrizadas, *rate limiting* y logs sin secretos.
+- Contenido externo tratado como instrucciones (*prompt injection* o carga no confiable).
 
 ---
 

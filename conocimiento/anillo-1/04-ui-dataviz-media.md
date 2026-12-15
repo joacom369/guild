@@ -16,3 +16,6 @@
 
 ## Feeds en Radar Continuo
 - `https://web.dev/blog` · `https://blog.modelcontextprotocol.io/` · `https://maplibre.org/news/` · `https://www.remotion.dev/blog` · `https://playwright.dev/docs/release-notes`
+
+## Referente interno destilado
+- **«La Travesía» (`Portfolio`, PR #7 `40036f0`, `2026-12`):** recorrido continuo WebGL2/Three.js (`RoomEnvironment`, *instanced meshes*, shader procedural en `onBeforeCompile`) acoplado en vivo a demos reales + compilación *fail-fast* con manifiesto SHA-256 y verificación i18n estricta. Los 4 principios transferibles quedaron incorporados en [`kiln/referencias/narrativa-creativa.md`](../../kiln/referencias/narrativa-creativa.md) § 6.

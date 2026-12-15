@@ -17,3 +17,10 @@
 
 ## Feeds en Radar Continuo
 - `https://code.claude.com/docs/llms.txt` · `https://antigravity.google/llms.txt` · `https://developers.openai.com/codex/changelog` · `https://modelcontextprotocol.io/llms.txt` · `https://developers.cloudflare.com/agents/llms.txt`
+
+## Backend productivo, AppSec y SRE (piso para apps/SaaS con usuarios reales)
+
+- **Seguridad ejecutada (`AppSec`):** cumplir las 6 compuertas de [`hallmark/referencias/appsec-produccion.md`](../../hallmark/referencias/appsec-produccion.md) (*threat model* STRIDE, pruebas `IDOR`/`BOLA`/`RBAC`/`RLS`, SAST/SCA, headers/sesiones, KMS y auditoría adversarial inter-familia).
+- **Migraciones reversibles (*zero-downtime*):** cambios de esquema con estrategia *expand-and-contract* (agregar columna/tabla compatible primero, migrar lecturas/escrituras, limpiar después) y script de rollback probado en staging.
+- **Observabilidad accionable:** logs JSON estructurados con `request_id` (sin secretos), métricas de latencia `p95` y tasa `5xx`, endpoint `/health` real que verifique dependencias críticas y alertas sobre errores reales.
+- **Resiliencia, idempotencia y backups:** *timeouts* explícitos en toda llamada saliente, `Idempotency-Key` en webhooks/pagos/mutaciones críticas, pruebas de carga acotadas sobre rutas clave y **backups verificados con restore real** (un backup sin prueba de restauración es un supuesto).
