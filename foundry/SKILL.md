@@ -90,7 +90,7 @@ Con las propuestas, armá **dos o tres opciones** en la escalera de automatizaci
 | 3 | Un script | Hay pasos mecánicos que tienen que dar siempre lo mismo |
 | 4 | Un subagente definido | Una parte lee mucho material o necesita aislarse |
 | 5 | Un hook | Algo tiene que pasar sí o sí en un evento |
-| 6 | Un workflow | Varios agentes en un orden fijo, con verificación cruzada |
+| 6 | Un workflow | Varios agentes en un orden fijo, con verificación cruzada (gramática de nodos, pausas y rutas de error en `foreman`, `referencias/flujo-y-nodos.md`) |
 | 7 | Una rutina programada | La tarea corre sola, sin que el usuario la pida |
 
 Cada opción, en una tabla: qué hace, en qué escalón, ahorro estimado, costo, riesgo principal, qué control trae y

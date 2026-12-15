@@ -1,8 +1,8 @@
 # Mapa de skills · v1 (estructura objetivo)
 
 Fecha: 2026-10-25, actualizado el 2026-10-28 (adaptador de Grok Bot diseñado y documentado, sin probar; harness de
-autoauditoría), el 2026-11-23 (adaptador de Google Antigravity, parcialmente probado) y el 2026-11-29 (oficio `reel`
-para video programático y ampliación UI/micro-detalle en `kiln`/`hallmark`). Reemplaza a la v0. Se armó con la auditoría ([AUDITORIA.md](AUDITORIA.md)) y las decisiones sobre el
+autoauditoría), el 2026-11-23 (adaptador de Google Antigravity, parcialmente probado), el 2026-11-29 (oficio `reel`
+para video programático y ampliación UI/micro-detalle en `kiln`/`hallmark`) y el 2026-12-14 (gramática de workflows y diagramas estilo n8n en `foreman/referencias/flujo-y-nodos.md`). Reemplaza a la v0. Se armó con la auditoría ([AUDITORIA.md](AUDITORIA.md)) y las decisiones sobre el
 cerebro ([CEREBRO.md](CEREBRO.md)). Marcas:
 - **(existe)**: ya está construido.
 - **(a construir)**: está decidido, falta hacerlo.
@@ -113,6 +113,7 @@ aplica al achicar las skills.
 | ESTADO.md: formato | `provenance` (plantilla) | — |
 | ESTADO.md: cuándo se lee y se escribe | `foreman` | `provenance` lo nombra |
 | Cortes con el usuario | `foreman` regla 2 | `AGENTS.md` y el README la nombran |
+| Gramática de workflows, contratos de nodo por oficio y estándar de diagramas | `foreman` (`referencias/flujo-y-nodos.md`) | `foundry` (escalón 6) y cada oficio en trabajos multi-fase |
 | Pedido de agentes y su aprobación | Ficha: `tokenwise` §2. Aprobación: `foreman` regla 3 | cada oficio pide con la ficha |
 | Escribir afuera, borrar, archivar o pisar | `herald` | `foreman`, `sherpa` y `foundry` la llaman |
 | Identidad y permiso de un conector | `quarry` (`referencias/conectores.md`) | `sherpa` la nombra |

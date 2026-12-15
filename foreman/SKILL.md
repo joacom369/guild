@@ -95,6 +95,8 @@ se corta. Mostralo corto:
 > 6 Verificar · `hallmark` → acta
 > Lentes en la fase 2: creativo, escéptico, optimista.
 
+En trabajos de cuatro o más fases, con ramas condicionales, delegación en paralelo o escrituras externas, estructurá el plan como un grafo con contratos de nodo y diagrama Mermaid estilo canvas (`flowchart LR` con bloques por dominio, pausas `WAIT` y rutas de error) según [referencias/flujo-y-nodos.md](referencias/flujo-y-nodos.md).
+
 Si una skill del plan no está instalada, decilo y aplicá sus reglas igual, desde lo que dice el ciclo.
 
 ### 4. Desplegar las lentes en sus puntos
