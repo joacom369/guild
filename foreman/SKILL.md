@@ -128,7 +128,7 @@ ordena, no reconstruye.
 2. **ESTADO.md** ordenado: «Dónde estamos» al día a partir de los tramos, decisiones con antes, ahora y por qué,
    pendientes y lecciones de método. En tramos de trabajo sobre un proyecto, corré `python scripts/pulso.py --cierre --proyecto <ruta> --estricto` antes de dar por cerrado el tramo.
 3. **El buzón:** ideas de mejora que aparecieron, cada una con fecha, área y por qué importa; las descartadas, con su
-   motivo, para no volver a proponerlas sin un hecho nuevo.
+   motivo, para no volver a proponerlas sin un hecho nuevo. Si un proyecto logró un salto rotundo (con cualquier IA), proponé destilarlo con `foundry` (`referencias/destilacion-excelencia.md`).
 4. **Posdata:** lo que no fue urgente. Si se vio una tarea repetida, la propuesta de llevarla a `foundry`.
 
 ## Cómo se combina

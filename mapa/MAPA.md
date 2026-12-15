@@ -106,7 +106,8 @@ aplica al achicar las skills.
 | Si una técnica o un tablero hace falta | `compass` | `kiln` lo consulta antes de su paso 2 |
 | Repartir, modelo, costo, encargo a un agente | `tokenwise` | `hallmark` nivel 3 y `quarry` lo nombran |
 | Economía multi-IA (ventaja comparativa, competencia entre familias y offloading local) | `tokenwise` (`referencias/economia-multi-ia.md`) | `adaptadores/` y `hallmark` nivel 3 |
-| Conocimiento modular de dominio (`conocimiento/` Anillo 1 y Anillo 2, `0 B` en índice) | Protocolo: `foreman` + `conocimiento/README.md`. Lectura/inmersión: `provenance`/`quarry`. Actualización: `foundry` | Se carga sólo la ficha del área activa |
+| Conocimiento modular de dominio (`conocimiento/` Anillo 1 y Anillo 2, `0 B` en índice) | Protocolo: `foreman` + `conocimiento/README.md` + `gusto-y-criterio.md`. Lectura/inmersión: `provenance`/`quarry`. Actualización: `foundry` | Se carga sólo la ficha del área activa |
+| Protocolo de destilación de saltos (`90 % → 91 %+`) | `foundry` (`referencias/destilacion-excelencia.md`) | `foreman` (al cerrar un proyecto destacado) y `lenses` (ruptura de formato) |
 | Extracción, foto, ficha, perfil | `quarry` | `tokenwise` §7 queda como puntero |
 | Cifras contra salidas, identidades, lectura final, acta, revisor independiente | `hallmark` | `provenance` deja el principio en una línea; `tokenwise` §4 apunta |
 | Dirección visual y pulido de una página | `kiln` (+ compañeras) | — |

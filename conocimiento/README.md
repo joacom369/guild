@@ -4,6 +4,7 @@ Esta carpeta aporta rigor de dominio y frontera técnica **sin sumar 1 solo byte
 
 ## Regla de lectura bajo demanda
 
+- Para alinear rápido tono, vara de diseño y filosofía antes de una obra grande, consultá [`gusto-y-criterio.md`](gusto-y-criterio.md).
 - Nunca leas toda la carpeta al abrir una sesión. Cargá **únicamente** la ficha del área que toca el proyecto actual.
 - Las reglas de método transversal siguen siendo del núcleo (`provenance`, `compass`, `quarry`, `assay`, `kiln`, `reel`, `hallmark`); acá vive el estándar técnico, las trampas clásicas y los feeds vivos de cada disciplina.
 
