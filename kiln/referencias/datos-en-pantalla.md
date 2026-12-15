@@ -33,3 +33,9 @@ Para tableros, informes y recorridos que muestran cifras de un modelo, una base 
 
 Carga (esqueleto con la forma final, no un spinner suelto), vacío (qué falta y cómo se llena) y error (qué pasó,
 en el lugar donde pasó). Los tres se ven al menos una vez en la ronda de verificación.
+
+## Stack técnico 2026 recomendado (según complejidad)
+
+- **Gráficos estadísticos y financieros:** `Observable Plot` / `D3` para precisión editorial en SVG, o `Apache ECharts 6` cuando hacen falta tokens dinámicos claro/oscuro, *axis breaks* o series densas/financieras.
+- **Geoespacial interactivo:** `MapLibre GL JS` (v5/v6 ESM) + `deck.gl` (v9.4+) para capas vectoriales o grandes volúmenes de geometrías.
+- **Web moderna e interoperable:** `W3C Design Tokens 2025.10` como fuente única entre CSS y librería de gráficos; *CSS Scroll-Driven Animations* (`scroll()`/`view()` Baseline) en scrollytelling editorial con fallback si el soporte del navegador lo pide; y formato **`MCP Apps` (`ui://`, `text/html;profile=mcp-app`)** cuando la vista vive embebida en un cliente MCP.

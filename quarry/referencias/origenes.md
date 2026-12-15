@@ -51,3 +51,9 @@ Lo común a todos está en el SKILL.md. Acá, lo que cambia según de dónde sal
 
 Cada agente devuelve **archivos con su ficha**, no filas en el texto. El encargo dice qué origen, qué filtros, qué
 carpeta y qué control corre antes de devolver (`perfil.py`, el total anunciado contra el recibido). Ver `tokenwise`.
+
+## Stack analítico local de alto volumen (`DuckDB` + `Polars` + `Arrow`)
+
+- Para ticks, paneles grandes o cruces OLAP en Python/R, usar `DuckDB` (2.0 LTS) + `Polars` (2.0+ con motor *streaming*) intercambiando tablas vía **Apache Arrow *zero-copy*** en memoria en lugar de materializar CSVs intermedios innecesarios.
+- **Cuidado Polars 2.0:** exige orden explícito cuando el cálculo depende de secuencia temporal (`sort` previo a `group_by` / `join_asof`); nunca asumir orden heredado.
+- **Puente con Stata 17:** no hay *zero-copy* nativo hacia Stata 17; exportar un artefacto limpio (`Parquet` o `CSV` UTF-8) validando tipos flotantes, fechas y distinción explícita entre nulo (`missing`) y cero.

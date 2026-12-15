@@ -77,6 +77,8 @@ Si el entregable es en LaTeX, el mismo script puede generar un archivo de macros
 4. **Verdad conocida** si el método es nuevo para el caso: datos simulados con el efecto sembrado tienen que
    recuperarlo, y sin efecto sembrado no debe aparecer.
 
+Para controles específicos de modelos causales, espaciales, *conformal prediction*, *foundation models* y paridad multi-motor, ver [referencias/frontera-modelado.md](referencias/frontera-modelado.md).
+
 ### 6. Sensibilidad
 
 ¿Qué variable decide el resultado? Un barrido o un tornado sobre los supuestos. Cuando falta un dato, se calcula el

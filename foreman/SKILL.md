@@ -70,6 +70,7 @@ el para qué y el cómo se arma el trabajo. Las reglas de contenido son de las s
   más de una sesión.
 - Mirá el buzón y el registro de automatizaciones. Si el entorno tiene `scripts/pulso.py` (o el hook de inicio ya lo corrió), usá esa lectura en lugar de recorrer las tablas a mano; si hay ideas nuevas o una medición vencida, avisá en **una
   línea**: «Hay 3 ideas nuevas en el buzón y vence la medición de una automatización; ¿lo vemos al final?».
+- Si el trabajo toca un área del Anillo 1 o un dominio nuevo, consultá bajo demanda la ficha correspondiente en `conocimiento/` (sin cargar áreas que no aplican; protocolo en `conocimiento/README.md`).
 
 ### 2. Leer el pedido y elegir el modo
 

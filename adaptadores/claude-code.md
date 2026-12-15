@@ -101,6 +101,12 @@ Después de agregar un servidor, `/reload-plugins` y una lectura real para verif
 - **Al compactar:** pasar foco explícito (`/compact conservar reglas de CLAUDE.md, rutas verificadas, decisiones del usuario y errores recientes`) para no borrar restricciones ni errores previos. Entre tramos independientes conviene `/clear` y releer `ESTADO.md` antes que arrastrar contexto viejo.
 - **Hook `SessionStart`:** sigue *opt-in*; decidir en esta PC si se instala en `~/.claude/settings.json` o se descarta tras compararlo con Antigravity.
 
+## Capacidades multi-agente, sandboxing y offloading local
+
+- **Subagentes aislados vs. Agent Teams:** los subagentes efímeros devuelven su resumen al hilo padre; *Agent Teams* coordina varios agentes con lista de tareas compartida (usar según el criterio de `tokenwise/referencias/economia-multi-ia.md`, documentado).
+- **Sandboxing OS:** Claude Code soporta aislamiento nativo de sistema de archivos y red (*Seatbelt* en macOS / *bubblewrap* en Linux/WSL), reduciendo fricción de permisos en lecturas seguras mientras `guardia_secretos.py` cubre reglas del proyecto (documentado).
+- **Offloading local (`Ollama`):** mediante la API compatible Anthropic (`2026-01`), se puede apuntar Claude Code a modelos locales para tareas mecánicas o datos sensibles a costo de cuota cloud 0 (documentado).
+
 ## Notas de Windows (PowerShell 5.1)
 
 - **UTF-8 sin BOM:** `Get-Content` sin `-Encoding UTF8` seguido de `Out-File` (o `>`) rompe acentos de archivos UTF-8 sin BOM; usar `[IO.File]::ReadAllText` / `[IO.File]::WriteAllText` (con `[Text.UTF8Encoding]::new($false)`) o Python con `encoding="utf-8"`.

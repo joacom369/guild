@@ -29,6 +29,7 @@ Un trabajo complejo se diseña de izquierda a derecha con seis piezas:
 **Higiene operativa:**
 - **Idempotencia:** cada extracción o corrida escribe en carpeta o versión nueva con `FICHA.json` / `CORRIDA.json` y hash; si se relanza, no corrompe ni pisa la corrida anterior.
 - **Reintentos acotados:** máximo 2 intentos locales con diagnóstico antes de escalar o cortar (nunca loops ciegos).
+- **Clearing y checkpoint intra-sesión:** en sesiones largas o antes de compactar, asentar tramo, rutas/hashes verificados, decisiones y bloqueos en `ESTADO.md` y purgar/no arrastrar salidas crudas viejas de herramientas en el hilo para evitar *context rot* (el mecanismo de compactación vive en cada adaptador).
 - **Laboratorio vs producción:** prototipar, correr en muestra y verificar visualmente antes de tocar el repositorio o entorno definitivo.
 
 ## 3. Ficha canónica de nodos por oficio

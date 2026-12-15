@@ -27,11 +27,10 @@ mínimos** · **herramientas**. Las herramientas son ejemplos; la elección fina
 - **Herramientas:** lifelines, survival (R).
 
 ## Predicción y clasificación
-- **Candidatas:** regla ingenua (la que usa hoy el equipo) → logístico con pocas variables → árboles/boosting.
-- **Supuesto clave:** el futuro se parece al pasado del entrenamiento; las variables están disponibles al momento de
-  predecir (sin filtrar el resultado).
-- **No aplica si:** no se puede partir por fecha; pocos eventos por variable; no hay benchmark contra el que ganar.
-- **Herramientas:** scikit-learn (con `TimeSeriesSplit`), statsmodels para el logístico interpretable.
+- **Candidatas:** regla ingenua (la que usa hoy el equipo) → logístico con pocas variables → árboles/boosting (`LightGBM`/`CatBoost`); en datos tabulares chicos/medios ($\le 50\text{k}$ filas, corte transversal): `TabPFN-2.5` comparado contra GBDT tuneado (`TabArena`).
+- **Supuesto clave:** el futuro se parece al pasado del entrenamiento; las variables están disponibles al momento de predecir (sin filtrar el resultado).
+- **No aplica si:** no se puede partir por fecha; pocos eventos por variable; no hay benchmark contra el que ganar; o se usa un modelo fundacional tabular como caja negra en series temporales sin *walk-forward* purgado y embargo.
+- **Herramientas:** scikit-learn (`TimeSeriesSplit` / `skfolio` `CombinatorialPurgedCV`), `LightGBM`/`CatBoost`, `TabPFN-2.5`, statsmodels para el logístico interpretable.
 
 ## Calibración de probabilidades
 - **Candidatas:** tabla por tramos (predicho contra observado) con n por tramo; Brier y su descomposición; curva de
@@ -41,27 +40,22 @@ mínimos** · **herramientas**. Las herramientas son ejemplos; la elección fina
 - **Herramientas:** scikit-learn (`calibration_curve`), pandas.
 
 ## Espacial
-- **Candidatas:** distancia al antecedente más cercano; densidad por celda (H3); interpolación (kriging) sólo con
-  variable continua; autocorrelación (Moran) para saber si hace falta modelo espacial.
-- **Supuesto clave:** la ubicación está bien geocodificada; la unidad espacial no cambia la conclusión (MAUP).
-- **No aplica si:** los puntos son centroides o nombres de ciudad; se interpreta un mapa coroplético de grupos con n
-  muy distinto como tasa.
-- **Herramientas:** shapely, geopandas, h3, PySAL; QGIS para revisar a ojo.
+- **Candidatas:** distancia al antecedente más cercano; densidad por celda (H3); interpolación (kriging) sólo con variable continua; autocorrelación (Moran) y modelos espaciales (`SLM`/`SEM`/`SLX`/`SDM`/`SDEM`) o GNNs espaciales sólo en grafos grandes con *spatial block CV*.
+- **Supuesto clave:** la ubicación está bien geocodificada; la unidad espacial no cambia la conclusión (MAUP); la matriz $W$ no es endógena.
+- **No aplica si:** los puntos son centroides o nombres de ciudad; se interpreta un mapa coroplético de grupos con n muy distinto como tasa; o se evalúa con validación cruzada aleatoria (fuga espacial).
+- **Herramientas:** shapely, geopandas, h3, PySAL (`spreg` v1.9 con paneles), `spatialreg` (R), QGIS para revisar a ojo.
 
 ## Serie temporal y pronóstico
-- **Candidatas:** ingenuo estacional; suavizado exponencial; ARIMA/ETS; regresión con quiebres.
-- **Supuesto clave:** estacionariedad o modelo de la tendencia; sin quiebres no modelados.
-- **No aplica si:** la fuente tiene huecos (meses con caída de facturación), pocos períodos, o regímenes distintos
-  (cepo, cambio de moneda) sin tratar.
-- **Herramientas:** statsmodels (ETS, SARIMAX), pmdarima.
+- **Candidatas:** ingenuo estacional → suavizado exponencial (`AutoETS`) → `ARIMA`/SARIMAX → GBDT con lags / regresión con quiebres; para intervalos adaptativos libres de distribución ante quiebres: *Conformal Prediction* en series (`CPTC` / `MAPIE`); *Time Series Foundation Models* (`Chronos-2` multivariado con exógenas, `Moirai 2.0`, `TimesFM 2.5`) sólo contrastados contra baselines clásicos (`ETS`, `ARIMA`, `LightGBM`, `fev-bench` y test `Diebold–Mariano`).
+- **Supuesto clave:** estacionariedad o modelo de la tendencia; sin quiebres no modelados; en TSFMs *zero-shot*, ausencia de fuga de la ventana de prueba en el corpus preentrenado.
+- **No aplica si:** la fuente tiene huecos (meses con caída de facturación), pocos períodos, o regímenes distintos (cepo, cambio de moneda) sin tratar; o si se acepta un TSFM sin ganarle a un baseline clásico simple.
+- **Herramientas:** statsmodels (`ETS`, `SARIMAX`), `MAPIE`/`CPTC`, `chronos-forecasting`, `TimesFM`, `Moirai`.
 
 ## Causal / impacto
-- **Candidatas:** comparación antes-después con grupo de control (diferencias en diferencias); discontinuidad;
-  emparejamiento; experimento si se puede.
-- **Supuesto clave:** el grupo de control representa el contrafáctico (tendencias paralelas, sin selección).
-- **No aplica si:** sólo hay un corte transversal; la «causa» se eligió mirando el resultado. Entonces se describe y
-  se dice que no se concluye causa.
-- **Herramientas:** statsmodels/linearmodels, DoWhy.
+- **Candidatas:** comparación antes-después con DiD escalonado o continuo (`Callaway–Sant'Anna` / `contdid`, nunca TWFE clásico con cohortes heterogéneas); discontinuidad; *Double/Debiased ML* (`DoubleML`) o *Causal Forests* (`grf`) para heterogeneidad (CATE/BLP); emparejamiento; jerárquico bayesiano (`PyMC`/`NumPyro`) para incertidumbre explícita; experimento si se puede.
+- **Supuesto clave:** el grupo de control representa el contrafáctico (tendencias paralelas, sin selección); en `DoubleML`/`grf`, *cross-fitting* u *honesty* sin fuga de muestra y sensibilidad a confusores no observados.
+- **No aplica si:** sólo hay un corte transversal; la «causa» se eligió mirando el resultado; o se usa TWFE sesgado o árboles causales interpretados hoja por hoja sin BLP/TOC. Entonces se describe y se dice que no se concluye causa.
+- **Herramientas:** R `did` / `contdid` / `grf`, Stata `csdid`, Python `DoubleML` / `linearmodels` / `PyMC` / `NumPyro`.
 
 ## Segmentación
 - **Candidatas:** reglas de negocio explícitas; k-means/jerárquico con variables estandarizadas; perfiles.

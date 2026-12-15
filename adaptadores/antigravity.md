@@ -23,7 +23,7 @@ El núcleo no nombra a Antigravity ni copia sus límites de concurrencia o pools
 | Agente con una tarea | `invoke_subagent` (4 alias: `inherit`, `flash_lite`, `flash`, `pro`; `research` sin red; `browser` en `flash`) o `swarm` (23 IDs explícitos modelo+esfuerzo, `workspace: inherit\|share\|branch`, cambio en caliente con `action: "model"`) | documentado (`swarm models` probado) |
 | Varios agentes en un orden fijo | `run_workflow` (Python: `agent`, `parallel`, `pipeline`, `phase`) o `swarm` con tablero compartido | documentado |
 | Correr solo, con horario | `schedule` (`CronExpression` de 5 campos + `IsDaemon: true` para tareas permanentes; timers con `DurationSeconds`) | documentado |
-| Conectores del usuario | `mcp_config.json` (global o en plugin; placeholders `${X}` declarados en `variables`, no expande env del SO) + verificación de identidad con receta de `quarry` | documentado |
+| Conectores del usuario | `mcp_config.json` (global o en plugin; placeholders `${X}` declarados en `variables`, no expande env del SO; soporta `MCP Apps` `ui://` en clientes compatibles) + verificación de identidad con receta de `quarry` | documentado |
 | Pasos mecánicos | Los mismos scripts Python | probado |
 
 ## Pools de cuota y catálogo de modelos (observado el 2026-11-23)
@@ -69,7 +69,7 @@ El núcleo no nombra a Antigravity ni copia sus límites de concurrencia o pools
 1. **`Hydrogen` reemplaza a `3.8 Flash` en Pool 2** para tareas agénticas (salvo que la calibración empírica demuestre un ahorro de `%` suficiente para lecturas triviales).
 2. **`Pool 3 (Argon)` es reserva estratégica (~5 días)**, no modelo de uso diario.
 3. **`Pool 1 (Claude 5.5)` sirve como auditor independiente de otra familia** (`hallmark` nivel 3) sin drenar Pools 2 ni 3; no usar `GPT-OSS 120B`.
-4. **Escalado por esfuerzo antes que salto de modelo:** arrancar en `Low`/`Medium` (o `Orchestrator (Neon)`); `XHigh` sólo tras fallo verificado. Aprovechar caching implícito (>4.096 tokens en Gemini 4, hasta 95% de descuento) manteniendo sesiones estables y configurando `.antigravityignore` en proyectos grandes.
+4. **Escalado por esfuerzo antes que salto de modelo:** arrancar en `Low`/`Medium` (o `Orchestrator (Neon)`); `XHigh` sólo tras fallo verificado. Aprovechar caching implícito (>4.096 tokens en Gemini 4, hasta 95% de descuento) manteniendo sesiones estables y configurando `.antigravityignore` en proyectos grandes. Para reglas generales de *bake-off* y competencia inter-familia (Pool 2 Gemini ↔ Pool 1 Claude), seguir [`tokenwise/referencias/economia-multi-ia.md`](../tokenwise/referencias/economia-multi-ia.md).
 
 **Calibración empírica en `~/.foreman/DELEGACIONES.md`:** al cerrar cada delegación o ronda sustancial, anotar `pool`, `modelo/esfuerzo`, `% antes → % después` (leído de `swarm models` o `/usage`) y si hubo retrabajo, para pasar la matriz de *preliminar sobre referencias* a *observado*.
 
