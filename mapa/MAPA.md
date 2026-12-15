@@ -2,7 +2,7 @@
 
 Fecha: 2026-10-25, actualizado el 2026-10-28 (adaptador de Grok Bot diseñado y documentado, sin probar; harness de
 autoauditoría), el 2026-11-23 (adaptador de Google Antigravity, parcialmente probado), el 2026-11-29 (oficio `reel`
-para video programático y ampliación UI/micro-detalle en `kiln`/`hallmark`) y el 2026-12-14 (gramática de workflows y diagramas estilo n8n en `foreman/referencias/flujo-y-nodos.md`). Reemplaza a la v0. Se armó con la auditoría ([AUDITORIA.md](AUDITORIA.md)) y las decisiones sobre el
+para video programático y ampliación UI/micro-detalle en `kiln`/`hallmark`) y el 2026-12-14 (gramática de workflows y diagramas estilo n8n en `foreman/referencias/flujo-y-nodos.md`, economía multi-IA, actualización técnica 2026 y biblioteca modular `conocimiento/`). Reemplaza a la v0. Se armó con la auditoría ([AUDITORIA.md](AUDITORIA.md)) y las decisiones sobre el
 cerebro ([CEREBRO.md](CEREBRO.md)). Marcas:
 - **(existe)**: ya está construido.
 - **(a construir)**: está decidido, falta hacerlo.
@@ -106,6 +106,7 @@ aplica al achicar las skills.
 | Si una técnica o un tablero hace falta | `compass` | `kiln` lo consulta antes de su paso 2 |
 | Repartir, modelo, costo, encargo a un agente | `tokenwise` | `hallmark` nivel 3 y `quarry` lo nombran |
 | Economía multi-IA (ventaja comparativa, competencia entre familias y offloading local) | `tokenwise` (`referencias/economia-multi-ia.md`) | `adaptadores/` y `hallmark` nivel 3 |
+| Conocimiento modular de dominio (`conocimiento/` Anillo 1 y Anillo 2, `0 B` en índice) | Protocolo: `foreman` + `conocimiento/README.md`. Lectura/inmersión: `provenance`/`quarry`. Actualización: `foundry` | Se carga sólo la ficha del área activa |
 | Extracción, foto, ficha, perfil | `quarry` | `tokenwise` §7 queda como puntero |
 | Cifras contra salidas, identidades, lectura final, acta, revisor independiente | `hallmark` | `provenance` deja el principio en una línea; `tokenwise` §4 apunta |
 | Dirección visual y pulido de una página | `kiln` (+ compañeras) | — |
