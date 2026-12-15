@@ -110,6 +110,7 @@ aplica al achicar las skills.
 | Protocolo de destilación de saltos (`90 % → 91 %+`) | `foundry` (`referencias/destilacion-excelencia.md`) | `foreman` (al cerrar un proyecto destacado) y `lenses` (ruptura de formato) |
 | Extracción, foto, ficha, perfil | `quarry` | `tokenwise` §7 queda como puntero |
 | Cifras contra salidas, identidades, lectura final, acta, revisor independiente | `hallmark` | `provenance` deja el principio en una línea; `tokenwise` §4 apunta |
+| Seguridad de aplicaciones productivas (`AppSec` / OWASP ASVS / SAST-SCA / IDOR) | `hallmark` (`referencias/appsec-produccion.md`) | `kiln`, `ponytail` y auditoría nivel 3 antes de publicar apps con usuarios reales |
 | Dirección visual y pulido de una página | `kiln` (+ compañeras) | — |
 | Video y motion programático (MP4, 2.5D, hoja de contacto) | `reel` | `kiln` construye páginas/tableros; `hallmark` controla cifras si el guion afirma datos |
 | Código mínimo | `ponytail` | — |
