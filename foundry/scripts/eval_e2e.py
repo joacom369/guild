@@ -16,10 +16,11 @@ FICHA = RAIZ / "quarry" / "scripts" / "ficha.py"
 CORRIDA = RAIZ / "assay" / "scripts" / "corrida.py"
 CIFRAS = RAIZ / "hallmark" / "scripts" / "cifras.py"
 PULSO = RAIZ / "foreman" / "scripts" / "pulso.py"
+GUARDIA = RAIZ / "adaptadores" / "ejemplos" / "hooks" / "guardia_secretos.py"
 
 
-def _correr(cmd, debe_andar=True):
-    r = subprocess.run(cmd, capture_output=True, text=True)
+def _correr(cmd, debe_andar=True, entrada=None):
+    r = subprocess.run(cmd, input=entrada, capture_output=True, text=True)
     if debe_andar and r.returncode != 0:
         raise AssertionError(f"Falló {cmd}: rc={r.returncode}\n{r.stdout}\n{r.stderr}")
     return r
@@ -94,7 +95,42 @@ def main():
         (proj / "ESTADO.md").write_text(f"# Estado\n\n## Tramos\n- {hoy} · corrida limpia · cerrado\n", encoding="utf-8")
         _correr([sys.executable, str(PULSO), "--cierre", "--estricto", "--registros", str(reg), "--proyecto", str(proj), "--hoy", hoy])
 
-    print("EVAL_E2E_OK: quarry -> assay -> hallmark (0 huérfanas + rechazo 9.999) -> foreman cierre")
+        # 5. Trayectoria 1: alterar dato tras FICHA.json debe bloquear corrida.py
+        (foto / "ventas.csv").write_text("zona,monto\nnorte,9999\nsur,500\n", encoding="utf-8")
+        r_tamper = _correr([
+            sys.executable, str(CORRIDA),
+            "--nombre", "resumen-tamper",
+            "--entrada", str(foto),
+            "--salidas", str(salidas),
+            "--semilla", "42",
+            "--", sys.executable, str(script_calc), str(foto / "ventas.csv"),
+        ], debe_andar=False)
+        assert r_tamper.returncode != 0, "corrida.py debía rechazar datos alterados tras FICHA.json"
+
+        # 6. Trayectoria 2: pulso.py --cierre --estricto debe fallar si falta el tramo de hoy
+        proj_incompleto = t / "ProyectoSinTramo"
+        proj_incompleto.mkdir()
+        (proj_incompleto / "ESTADO.md").write_text("# Estado\n\n## Tramos\n- 2020-01-01 · viejo · ok\n", encoding="utf-8")
+        r_cierre_mal = _correr([
+            sys.executable, str(PULSO), "--cierre", "--estricto",
+            "--registros", str(reg), "--proyecto", str(proj_incompleto), "--hoy", hoy,
+        ], debe_andar=False)
+        assert r_cierre_mal.returncode != 0, "pulso.py --cierre --estricto debía fallar sin tramo de hoy"
+
+        # 7. Guardrail 3: guardia_secretos bloquea .env y permite script normal
+        r_sec_ok = _correr(
+            [sys.executable, str(GUARDIA)],
+            entrada=json.dumps({"tool_input": {"path": str(t / "analisis.py")}}),
+        )
+        assert r_sec_ok.returncode == 0
+        r_sec_mal = _correr(
+            [sys.executable, str(GUARDIA)],
+            debe_andar=False,
+            entrada=json.dumps({"tool_input": {"path": str(t / ".env")}}),
+        )
+        assert r_sec_mal.returncode == 2, f"guardia_secretos debía devolver rc=2 ante .env, dio {r_sec_mal.returncode}"
+
+    print("EVAL_E2E_OK: quarry -> assay -> hallmark (0 huérfanas + rechazo 9.999) -> foreman cierre + trayectoria + guardrails")
 
 
 if __name__ == "__main__":

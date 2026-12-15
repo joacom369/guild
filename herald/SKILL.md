@@ -64,6 +64,13 @@ Ante la duda, entra.
 Mismo procedimiento, con dos agregados en la vista previa: **qué se pierde** (contenido, historial, vínculos) y
 **dónde queda una copia**, si la hay. Antes de pisar un archivo o un registro, se mira el contenido actual.
 
+## Acciones multi-paso (compensación / Saga)
+
+Si una operación externa encadena dos o más pasos o sistemas (por ejemplo, deploy + push + actualización de registro),
+la vista previa fija el orden exacto y la **acción compensatoria** ante una falla tardía. Si un paso falla a mitad de
+camino, se frena sin reintentar a ciegas, se ejecuta o consulta la compensación y se registra el estado parcial en
+`ESCRITURAS.md`.
+
 ## Cómo se combina
 
 - `foreman` frena antes de toda escritura externa y la deriva acá.

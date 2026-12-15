@@ -105,6 +105,7 @@ aplica al achicar las skills.
 | Validación de un modelo (fuera de muestra, benchmark, contar intentos) | Principio: `provenance` axioma 7. Procedimiento: `assay` | `compass` decide si la técnica aplica, no cómo se valida |
 | Si una técnica o un tablero hace falta | `compass` | `kiln` lo consulta antes de su paso 2 |
 | Repartir, modelo, costo, encargo a un agente | `tokenwise` | `hallmark` nivel 3 y `quarry` lo nombran |
+| Economía multi-IA (ventaja comparativa, competencia entre familias y offloading local) | `tokenwise` (`referencias/economia-multi-ia.md`) | `adaptadores/` y `hallmark` nivel 3 |
 | Extracción, foto, ficha, perfil | `quarry` | `tokenwise` §7 queda como puntero |
 | Cifras contra salidas, identidades, lectura final, acta, revisor independiente | `hallmark` | `provenance` deja el principio en una línea; `tokenwise` §4 apunta |
 | Dirección visual y pulido de una página | `kiln` (+ compañeras) | — |

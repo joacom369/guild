@@ -41,6 +41,8 @@ falta repartir, el pedido es la ficha de la sección 2.
 
 Un solo revisor crítico por ronda grande, no uno por tarea.
 
+Para elegir ventajas comparativas entre familias de IA, activar competencia productiva (*bake-off* o auditor inter-familia), decidir entre subagentes aislados y equipos paralelos, o usar offloading local vía Ollama, seguí [referencias/economia-multi-ia.md](referencias/economia-multi-ia.md).
+
 ### El pedido de delegación: el jefe pide, se aprueba lo que se justifica
 
 Cada oficio que trabaja (el «jefe» de su fase) decide cuántos agentes necesita: no hay un número fijo. Lo pide con
