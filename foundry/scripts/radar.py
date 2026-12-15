@@ -21,14 +21,14 @@ from pathlib import Path
 
 FEEDS = [
     # Área 1 · Finanzas Cuantitativas y Cuántica
-    {"id": "arxiv-qfin", "area": "1", "nombre": "arXiv q-fin", "tipo": "rss_atom", "url": "https://export.arxiv.org/rss/q-fin"},
-    {"id": "arxiv-quantph", "area": "1", "nombre": "arXiv quant-ph", "tipo": "rss_atom", "url": "https://export.arxiv.org/rss/quant-ph"},
-    {"id": "nber", "area": "1", "nombre": "NBER Working Papers", "tipo": "rss_atom", "url": "https://www.nber.org/rss/new.xml"},
+    {"id": "arxiv-qfin", "area": "1", "nombre": "arXiv q-fin", "tipo": "rss_atom", "url": "https://rss.arxiv.org/rss/q-fin"},
+    {"id": "arxiv-quantph", "area": "1", "nombre": "arXiv quant-ph", "tipo": "rss_atom", "url": "https://rss.arxiv.org/rss/quant-ph"},
+    {"id": "nber", "area": "1", "nombre": "NBER Working Papers", "tipo": "nber_json", "url": "https://www.nber.org/api/v1/working_page_listing/contentType/working_paper/_/_/search?page=1&perPage=10"},
     {"id": "skfolio", "area": "1", "nombre": "skfolio releases", "tipo": "rss_atom", "url": "https://github.com/skfolio/skfolio/releases.atom"},
     {"id": "pennylane", "area": "1", "nombre": "PennyLane releases", "tipo": "rss_atom", "url": "https://github.com/PennyLaneAI/pennylane/releases.atom"},
     # Área 2 · Econometría, Causalidad y ML Cuantitativo
-    {"id": "arxiv-econem", "area": "2", "nombre": "arXiv econ.EM", "tipo": "rss_atom", "url": "https://export.arxiv.org/rss/econ.EM"},
-    {"id": "arxiv-cslg", "area": "2", "nombre": "arXiv cs.LG", "tipo": "rss_atom", "url": "https://export.arxiv.org/rss/cs.LG"},
+    {"id": "arxiv-econem", "area": "2", "nombre": "arXiv econ.EM", "tipo": "rss_atom", "url": "https://rss.arxiv.org/rss/econ.EM"},
+    {"id": "arxiv-cslg", "area": "2", "nombre": "arXiv cs.LG", "tipo": "rss_atom", "url": "https://rss.arxiv.org/rss/cs.LG"},
     {"id": "spreg", "area": "2", "nombre": "PySAL spreg releases", "tipo": "rss_atom", "url": "https://github.com/pysal/spreg/releases.atom"},
     {"id": "pymc", "area": "2", "nombre": "PyMC releases", "tipo": "rss_atom", "url": "https://github.com/pymc-devs/pymc/releases.atom"},
     {"id": "duckdb-news", "area": "2", "nombre": "DuckDB News", "tipo": "hash_doc", "url": "https://duckdb.org/news/"},
@@ -88,6 +88,21 @@ def parsear_rss_atom(crudo_bytes, limite=5):
     return items[:limite]
 
 
+def parsear_nber_json(crudo_bytes, limite=5):
+    """Extrae working papers normalizados desde la API JSON pública de NBER."""
+    datos = json.loads(crudo_bytes.decode("utf-8"))
+    items = []
+    for row in datos.get("results", []):
+        rel_url = (row.get("url") or "").strip()
+        enlace = f"https://www.nber.org{rel_url}" if rel_url.startswith("/") else rel_url
+        titulo = _texto_limpio(row.get("title") or "")
+        ident = _texto_limpio(row.get("id") or "") or enlace or titulo
+        fecha = _texto_limpio(row.get("displaydate") or "")
+        if ident:
+            items.append({"id": ident, "titulo": titulo or "(sin título)", "enlace": enlace, "fecha": fecha})
+    return items[:limite]
+
+
 def hash_documento(crudo_bytes):
     """Normaliza saltos/espacios en texto para detectar cambios reales sin ruido de CRLF."""
     texto = crudo_bytes.decode("utf-8", errors="replace")
@@ -95,7 +110,7 @@ def hash_documento(crudo_bytes):
     return hashlib.sha256(normalizado.encode("utf-8")).hexdigest()
 
 
-def descargar_url(url, timeout=12):
+def descargar_url(url, timeout=15):
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return resp.read()
@@ -112,7 +127,7 @@ def guardar_cache(ruta_cache, datos):
     ruta_cache.write_text(json.dumps(datos, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
-def correr_radar(feeds, cache, fetcher=descargar_url, limite_por_feed=3, timeout=12):
+def correr_radar(feeds, cache, fetcher=descargar_url, limite_por_feed=3, timeout=15):
     """Ejecuta una pasada sobre los feeds y devuelve (novedades, errores, nuevo_cache)."""
     novedades = []
     errores = []
@@ -124,16 +139,17 @@ def correr_radar(feeds, cache, fetcher=descargar_url, limite_por_feed=3, timeout
         estado_previo = dict(feeds_cache.get(fid, {}))
         try:
             crudo = fetcher(f["url"], timeout=timeout)
-            if f["tipo"] == "rss_atom":
+            if f["tipo"] in {"rss_atom", "nber_json"}:
                 vistos = list(estado_previo.get("vistos", []))
                 vistos_set = set(vistos)
-                entradas = parsear_rss_atom(crudo, limite=max(limite_por_feed, 10))
+                parser = parsear_nber_json if f["tipo"] == "nber_json" else parsear_rss_atom
+                entradas = parser(crudo, limite=max(limite_por_feed, 10))
                 nuevas = [e for e in entradas if e["id"] not in vistos_set][:limite_por_feed]
                 for e in nuevas:
                     novedades.append({
                         "area": f["area"],
                         "feed": f["nombre"],
-                        "tipo": "rss_atom",
+                        "tipo": f["tipo"],
                         "titulo": e["titulo"],
                         "enlace": e["enlace"] or f["url"],
                         "fecha": e["fecha"] or ahora,
@@ -204,13 +220,20 @@ def autoprueba():
     <feed xmlns="http://www.w3.org/2005/Atom">
       <entry><title>Release 2.0</title><id>rel-2</id><link href="https://example.org/r2"/><updated>2026-12-14</updated></entry>
     </feed>"""
+    nber_json = json.dumps({
+        "results": [
+            {"id": "wp-1", "title": "Working Paper X", "url": "/papers/w99999", "displaydate": "December 2026"}
+        ]
+    }).encode("utf-8")
     estado_doc = {"body": b"# llms.txt\nv1\n"}
 
-    def fake_fetch(url, timeout=12):
+    def fake_fetch(url, timeout=15):
         if "rss" in url:
             return rss_xml
         if "atom" in url:
             return atom_xml
+        if "nber" in url:
+            return nber_json
         if "caido" in url:
             raise urllib.error.URLError("timeout simulado")
         return estado_doc["body"]
@@ -218,6 +241,7 @@ def autoprueba():
     feeds_test = [
         {"id": "f-rss", "area": "1", "nombre": "RSS", "tipo": "rss_atom", "url": "https://test/rss"},
         {"id": "f-atom", "area": "2", "nombre": "Atom", "tipo": "rss_atom", "url": "https://test/atom"},
+        {"id": "f-nber", "area": "1", "nombre": "NBER", "tipo": "nber_json", "url": "https://test/nber"},
         {"id": "f-doc", "area": "3", "nombre": "Doc", "tipo": "hash_doc", "url": "https://test/llms.txt"},
         {"id": "f-fail", "area": "4", "nombre": "Caido", "tipo": "hash_doc", "url": "https://test/caido"},
     ]
@@ -226,7 +250,7 @@ def autoprueba():
         ruta_cache = Path(tmp) / "radar_cache.json"
         cache0 = cargar_cache(ruta_cache)
         nov1, err1, cache1 = correr_radar(feeds_test, cache0, fetcher=fake_fetch, limite_por_feed=3)
-        assert len(nov1) == 4, f"Esperaba 4 novedades en corrida 1 (2 rss + 1 atom + 1 base), obtuve {len(nov1)}"
+        assert len(nov1) == 5, f"Esperaba 5 novedades en corrida 1 (2 rss + 1 atom + 1 nber + 1 base), obtuve {len(nov1)}"
         assert len(err1) == 1 and err1[0]["id"] == "f-fail"
         guardar_cache(ruta_cache, cache1)
 
@@ -253,7 +277,7 @@ def main():
     parser.add_argument("--cache", default=str(Path.home() / ".foreman" / "radar_cache.json"))
     parser.add_argument("--solo-area", choices=["1", "2", "3", "4", "todas"], default="todas")
     parser.add_argument("--limite-por-feed", type=int, default=3)
-    parser.add_argument("--timeout", type=int, default=12)
+    parser.add_argument("--timeout", type=int, default=15)
     parser.add_argument("--salida", help="Ruta opcional para guardar reporte Markdown")
     parser.add_argument("--sin-guardar-cache", action="store_true")
     args = parser.parse_args()
