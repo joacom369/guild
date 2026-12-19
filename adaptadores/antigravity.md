@@ -6,7 +6,7 @@ El núcleo no nombra a Antigravity ni copia sus límites de concurrencia o pools
 
 ## Instalar
 
-- **Global (probado):** copiar las carpetas de los oficios propios (`foreman`, `provenance`, `compass`, `tokenwise`, `lenses`, `quarry`, `assay`, `kiln`, `reel`, `hallmark`, `herald`, `foundry`, `sherpa`) en `~/.gemini/config/skills/<oficio>/`, excluyendo `evals/` y `__pycache__/` (mismo criterio que [`../empaquetar.py`](../empaquetar.py)). Antigravity las descubre automáticamente al siguiente turno.
+- **Global (probado):** copiar las carpetas de los oficios propios (`foreman`, `provenance`, `compass`, `tokenwise`, `lenses`, `quarry`, `assay`, `kiln`, `quill`, `reel`, `hallmark`, `herald`, `foundry`, `sherpa`) en `~/.gemini/config/skills/<oficio>/`, excluyendo `evals/` y `__pycache__/` (mismo criterio que [`../empaquetar.py`](../empaquetar.py)). Antigravity las descubre automáticamente al siguiente turno.
 - **Por proyecto (documentado):** `.agents/skills/` o `skills.json` en la raíz del repositorio.
 - **Reglas siempre activas (documentado):** `GEMINI.md` o `AGENTS.md` jerárquicos (límite de **24.000 bytes** por archivo y presupuesto agregado de **20.000 tokens**; las reglas que superan el presupuesto se degradan a punteros de ruta).
 - **Plugins (documentado):** alternativa para empaquetar oficios + reglas + MCP en `~/.gemini/config/plugins/<nombre>/plugin.json`. Nunca editar `~/.gemini/config/config.json` a mano.

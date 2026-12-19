@@ -4,7 +4,7 @@
     "name": "Joaquín Milanesio"
   },
   "metadata": {
-    "description": "Guild: un gremio de skills para trabajar en cualquier proyecto, con cualquier IA (foreman, provenance, compass, tokenwise, lenses, quarry, assay, kiln, reel, hallmark, herald, foundry, sherpa) y las compañeras de diseño."
+    "description": "Guild: un gremio de skills para trabajar en cualquier proyecto, con cualquier IA (foreman, provenance, compass, tokenwise, lenses, quarry, assay, kiln, quill, reel, hallmark, herald, foundry, sherpa) y las compañeras de diseño."
   },
   "plugins": [
     {
@@ -41,6 +41,15 @@
       "strict": false,
       "skills": [
         "./kiln"
+      ]
+    },
+    {
+      "name": "quill",
+      "description": "Prosa natural y humana en español e inglés (informes, papers, pósters, tesis, memos): sin tics léxicos, rítmicos ni micro-estructura de IA, con control ejecutable e invariancia de cifras y citas.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./quill"
       ]
     },
     {

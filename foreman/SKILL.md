@@ -137,7 +137,7 @@ ordena, no reconstruye.
 fases las ejecutan:
 - `provenance` (plantear, concluir y registrar);
 - `compass` (decidir la técnica) con `tokenwise` (el costo y la ficha de delegación);
-- `quarry` (extraer), `assay` (analizar), `kiln` (construir cualquier entregable) o `reel` (video programático), `hallmark` (verificar).
+- `quarry` (extraer), `assay` (analizar), `kiln` (construir cualquier entregable), `quill` (prosa natural ES/EN sin tics de IA) o `reel` (video programático), `hallmark` (verificar).
 
 Fuera del ciclo: `lenses` en sus puntos fijos, `herald` para toda escritura externa y `sherpa` para ponerse al día.
 Las ramas nuevas las fabrica `foundry`. Las reglas y las skills de dominio del ambiente mandan sobre todas.

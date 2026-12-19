@@ -113,6 +113,7 @@ aplica al achicar las skills.
 | Seguridad de aplicaciones productivas (`AppSec` / OWASP ASVS / SAST-SCA / IDOR) | `hallmark` (`referencias/appsec-produccion.md`) | `kiln`, `ponytail` y auditoría nivel 3 antes de publicar apps con usuarios reales |
 | Dirección visual y pulido de una página | `kiln` (+ compañeras) | — |
 | Video y motion programático (MP4, 2.5D, hoja de contacto) | `reel` | `kiln` construye páginas/tableros; `hallmark` controla cifras si el guion afirma datos |
+| Prosa natural, semántica, ritmo y micro-estructura anti-tics de IA (ES/EN) | `quill` | `kiln` arma estética/formato; `hallmark` controla cifras; `provenance` define alcance epistémico |
 | Código mínimo | `ponytail` | — |
 | ESTADO.md: formato | `provenance` (plantilla) | — |
 | ESTADO.md: cuándo se lee y se escribe | `foreman` | `provenance` lo nombra |

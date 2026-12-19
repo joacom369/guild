@@ -25,14 +25,14 @@ flowchart TD
   F -. convoca .-> FO[foundry<br/>fábrica de automatizaciones]
   F -. despliega .-> L[Lentes<br/>vago · optimista · creativo · meticuloso<br/>escéptico · innovador · lector]
   P --> D[compass · tokenwise<br/>decidir antes de hacer]
-  D --> Q[quarry<br/>extraer] --> A[assay<br/>analizar] --> K[kiln · reel<br/>construir] --> H[hallmark<br/>verificar]
+  D --> Q[quarry<br/>extraer] --> A[assay<br/>analizar] --> K[kiln · quill · reel<br/>construir] --> H[hallmark<br/>verificar]
   H -. no sale .-> A
   Q -. carga .-> DOM[Skills de dominio<br/>del ambiente]
   FO -. agrega ramas .-> S[sherpa<br/>y las que vengan]
   F -. escribir afuera .-> HE[herald<br/>con permiso por acción]
 ```
 
-**La cadena del taller:** `quarry` saca el mineral, `assay` lo ensaya, `kiln` lo cuece (o `reel` si es video) y `hallmark` le pone el sello.
+**La cadena del taller:** `quarry` saca el mineral, `assay` lo ensaya, `kiln` lo cuece (con `quill` en la prosa o `reel` si es video) y `hallmark` le pone el sello.
 `foundry` hace el molde cuando algo se repite; `foreman` coordina todo.
 
 ## Cómo funciona
@@ -74,7 +74,7 @@ sólo plantear, construir y la lectura final; una consulta rápida se contesta d
 | Gnoseología | ¿De dónde sale lo que sabemos? | `quarry`, las skills de dominio, los axiomas de origen de `provenance` |
 | Epistemología | ¿Cuándo algo está probado y con qué nivel? | `provenance`, `hallmark` |
 | Metodología | ¿Por qué camino vamos? | El ciclo, `compass`, `tokenwise`, `lenses`, `foundry` |
-| Técnica | ¿Con qué instrumento? | Los scripts y los procedimientos: `assay`, `kiln`, `reel`, `sherpa` |
+| Técnica | ¿Con qué instrumento? | Los scripts y los procedimientos: `assay`, `kiln`, `quill`, `reel`, `sherpa` |
 
 ## Los oficios
 
@@ -88,6 +88,7 @@ sólo plantear, construir y la lectura final; una consulta rápida se contesta d
 | [`quarry`](quarry/SKILL.md) | Fase: extraer | Saca datos de cualquier origen sin romper la fuente: estimar, muestra, foto con ficha, perfil al llegar. Dueña de los conectores: que cada cuenta sea la del usuario. | `ficha.py`, `perfil.py`, `tablas.py` |
 | [`assay`](assay/SKILL.md) | Fase: analizar | Plan antes de ver resultados, pre-análisis, cálculo en corridas reproducibles, todos los intentos contados. | `corrida.py` |
 | [`kiln`](kiln/SKILL.md) | Fase: construir | Cualquier entregable pulido desde el primer intento: páginas y tableros (con oficio de ingeniería UI, micro-detalle y narrativa con datos), documentos, planillas y presentaciones. Se mira antes de mostrar. | `foto_pagina.py` |
+| [`quill`](quill/SKILL.md) | Fase: construir | Prosa natural y humana en español e inglés (informes, papers, pósters, tesis, memos): semántica, ritmo y micro-estructura anti-tics de IA, con invariancia de cifras, ecuaciones y citas. | `prosa.py` |
 | [`reel`](reel/SKILL.md) | Fase: construir | Video y motion programático en código (`MP4`), demos de producto de `15–30 s`, explicadores y piezas 2.5D/3D (Remotion, HyperFrames, Motion Canvas, Blender MCP, FFmpeg). | `hoja_contacto.py` |
 | [`hallmark`](hallmark/SKILL.md) | Fase: verificar | Cada cifra del entregable buscada en las salidas, identidades que cierran, lectura final y acta. Dueña del contrato de los auditores: cada oficio pide el suyo, especializado, y se audita contra lo pedido y contra el oficio. | `cifras.py` |
 | [`herald`](herald/SKILL.md) | Escribir afuera | Responder, publicar, cambiar un estado o borrar, siempre con vista previa exacta, aprobación por acción, registro y cómo deshacer. | — |
@@ -145,6 +146,7 @@ El repositorio es privado: hace falta acceso con una cuenta de GitHub que tenga 
 /plugin install quarry --marketplace joacom369/guild
 /plugin install assay --marketplace joacom369/guild
 /plugin install kiln --marketplace joacom369/guild
+/plugin install quill --marketplace joacom369/guild
 /plugin install reel --marketplace joacom369/guild
 /plugin install hallmark --marketplace joacom369/guild
 /plugin install foundry --marketplace joacom369/guild
@@ -176,7 +178,7 @@ guild/
 ├── AGENTS.md                                    índice de oficios para cualquier IA
 ├── foreman/ provenance/ lenses/                 dirección, forma de pensar, lentes
 ├── compass/ tokenwise/                          decidir
-├── quarry/ assay/ kiln/ reel/ hallmark/ herald/ la cadena del taller y la escritura afuera
+├── quarry/ assay/ kiln/ quill/ reel/ hallmark/ herald/ la cadena del taller y la escritura afuera
 ├── foundry/ sherpa/                             fábrica y sus ramas
 │   └── <skill>/
 │       ├── SKILL.md                             el oficio
@@ -214,7 +216,7 @@ de disparo y subir el piso (`python empaquetar.py --piso <skill>`) → si cambi�
 ## Licencia
 
 Lo propio de este repositorio va bajo licencia **MIT** ([`LICENSE`](LICENSE)): se puede usar, cambiar y compartir
-manteniendo el aviso de autoría.
+manteniendo el aviso de autoría. `quill` destila con palabras propias proyectos MIT (`blader/humanizer`, `hardikpandya/stop-slop`, `conorbronsdon/avoid-ai-writing`, `junbolian/Academic-Humanizer`, `mattc95/Humanizer-es` y `dorelysm/naturalizacion-texto-es`).
 
 ### De terceros
 

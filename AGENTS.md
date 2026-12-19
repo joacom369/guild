@@ -33,6 +33,7 @@ repositorio.
 | Calcular, modelar, pronosticar, comparar | `assay` | [`assay/SKILL.md`](assay/SKILL.md) |
 | Construir un entregable: página, tablero, documento, planilla, presentación | `kiln` | [`kiln/SKILL.md`](kiln/SKILL.md) |
 | Producir video programático, clip demo o animación 2.5D/3D (`/reel`) | `reel` | [`reel/SKILL.md`](reel/SKILL.md) |
+| Redactar, pulir o humanizar prosa (ES/EN) sin tics de IA | `quill` | [`quill/SKILL.md`](quill/SKILL.md) |
 | Controlar un entregable con cifras antes de darlo | `hallmark` | [`hallmark/SKILL.md`](hallmark/SKILL.md) |
 | Escribir afuera (responder, publicar, cambiar un estado) o borrar algo | `herald` | [`herald/SKILL.md`](herald/SKILL.md) |
 | Una tarea que se repite y se quiere automatizar | `foundry` | [`foundry/SKILL.md`](foundry/SKILL.md) |

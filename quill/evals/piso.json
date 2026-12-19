@@ -1,0 +1,37 @@
+{
+  "modelo": "sonnet",
+  "fecha": "2026-12-18",
+  "description_sha256": "482b8d714cd3ad9b1dad23f2ba1492068c2ef22adc4399a869b3591e87564f8c",
+  "casos": {
+    "no-diseno-web": {
+      "tasa": 0.0,
+      "corridas": 0,
+      "sha256": "cfbf1322d26767d1cc747db385403f87853e52d67385bc285b33c9e8f8a09bbe"
+    },
+    "no-elegir-metodo": {
+      "tasa": 0.0,
+      "corridas": 0,
+      "sha256": "8bf7a6c91450301574c12c6662b870f0f5aa1cb60752c53a0d9d046f556420e6"
+    },
+    "no-verificar-cifras": {
+      "tasa": 0.0,
+      "corridas": 0,
+      "sha256": "011acf5c2b264d63e5041e241d0957858ce0c028af5d94be1e87ca51f4657d9f"
+    },
+    "si-informe-es": {
+      "tasa": 0.0,
+      "corridas": 0,
+      "sha256": "d6718db2c5aec38b2d1d4b93297da727a1340a7ee9991938259401e15265d0d1"
+    },
+    "si-paper-en": {
+      "tasa": 0.0,
+      "corridas": 0,
+      "sha256": "e1e8d16857ce77c0d7650b75ce22251610e345b136a562058bf23e1103d143ca"
+    },
+    "si-poster-natural": {
+      "tasa": 0.0,
+      "corridas": 0,
+      "sha256": "07f5c9baa7af6183f14c7997344218ba8e54e3445c019d5ac60665d2d2dc47f1"
+    }
+  }
+}

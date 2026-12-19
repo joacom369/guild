@@ -113,4 +113,5 @@ cambia lo que entiende el lector. Esa decisión se le muestra al usuario; **entr
 - `provenance`: qué es cada cifra y cuándo una conclusión es preliminar. Hallmark controla que el entregable lo respete.
 - `quarry`: la foto de datos con su ficha. Antes de recalcular, `ficha.py --verificar`.
 - `kiln`: en una página, el pulido y las capturas. Hallmark agrega las cifras y el acta.
+- `quill`: en entregables con prosa extensa, `quill/scripts/prosa.py --antes` complementa el control verificando naturalidad e invariancia de cifras, ecuaciones y citas tras la edición estilística.
 - `tokenwise`: el pedido de delegación de cada auditor (el contrato y el catálogo son de esta skill).

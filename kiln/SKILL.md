@@ -44,6 +44,7 @@ Mirá la lista de skills disponibles (no el disco) y usá las que estén:
 | `quarry` | Si los datos de la página hay que sacarlos de un sistema. |
 | `assay` | Si las cifras de la página salen de un análisis: se construye desde su carpeta de salidas. |
 | `hallmark` | Antes de entregar una página con cifras: cada número buscado en las salidas y acta de controles. |
+| `quill` | Cuando el entregable lleva prosa extensa (informe, paper, póster, ensayo): redacción natural ES/EN sin tics ni micro-estructura de IA. |
 
 Si falta una que mejoraría el resultado, decilo **una vez**, en concreto, y seguí sin ella:
 «El resultado mejora con `impeccable` (pulido y auditoría; github.com/pbakaus/impeccable). No está instalada:
