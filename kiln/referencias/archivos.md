@@ -28,6 +28,16 @@ Si el archivo comunica análisis o datos (informe económico, deck, resumen de m
 - En una planilla: fórmulas con valor, sin `#REF!` ni `#DIV/0!`, sin filas o columnas ocultas que cambien un total.
 - Texto alternativo en imágenes y gráficos con contenido.
 
+## Estándar editorial para Working Papers en PDF
+
+Para informes académicos y *working papers* bilingües (ES y EN) compilados a PDF:
+
+- **Encabezado centrado:** título, autor y fecha siempre centrados.
+- **Secciones `h2` sin versalitas (`small-caps`):** usar negrita en caja normal para que años, cifras y paréntesis mantengan la misma altura óptica que las palabras.
+- **Cero monoespaciado en prosa:** mantener tipografía serif editorial coherente en cuerpo, tablas, notas y referencias (sin `Consolas` ni `Courier` en el texto corrido).
+- **Notas alineadas a la izquierda:** las notas al pie de cuadro (`*Nota:*` / `*Note:*` / `*Notes:*`) y notas técnicas van con `text-align: left; hyphens: none;` para evitar ríos tipográficos.
+- **Gráficos limpios con un solo pie:** no hornear `fig.text("Fuentes:...")` dentro del PNG; usar un único `<figcaption>` en la tipografía del documento debajo de cada figura (con `Fuente:` integrada). En mapas de calor, desactivar grillas cruzadas (`ax.grid(False)`) y usar bordes blancos sutiles entre celdas.
+
 ## Mirarse antes de mostrar
 
 Un archivo se mira **convertido a imagen**, no por su código: exportar a PDF (o capturar cada página o diapositiva) y

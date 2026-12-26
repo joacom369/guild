@@ -24,3 +24,11 @@ Mediciones de corpus muestran que estos rasgos **no** prueban autoría de IA por
 - Repetir el nombre técnico exacto en lugar de sustituirlo por un pronombre ambiguo.
 - Enumeraciones de contenido real (variables, supuestos, conjuntos de datos, escenarios).
 - Preguntas reales dentro del cuerpo cuando ordenan el problema.
+
+## Prosa de Working Paper: separación entre relato y trazabilidad técnica
+
+En *working papers* e informes técnicos (ES y EN) se aplican tres reglas editoriales adicionales:
+
+- **Cero monoespaciado en prosa:** no usar backticks ni tipografía `Consolas`/`Courier` en el cuerpo narrativo, tablas, notas ni referencias; toda la lectura mantiene una única familia serif/editorial coherente.
+- **Separar relato económico de telemetría de auditoría:** evitar nombres de archivo (`.csv`, `.xlsx`, `.py`, `.log`), códigos internos de hoja o columna (`A.x.x`, `snake_case`) y métricas de paridad o motor incrustadas en los párrafos principales. Toda esa trazabilidad se concentra en las notas de cuadro y en una «Nota metodológica y trazabilidad» breve antes de Referencias (o en el Apéndice técnico).
+- **Paréntesis contenidos:** desdoblar oraciones recargadas de incisos parentéticos para sostener lectura fluida sin perder precisión ni cifras.
