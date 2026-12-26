@@ -60,6 +60,7 @@ Estas reglas mandan sobre cualquier criterio de estilo y sobre cualquier muestra
   - Variar de verdad el largo y la sintaxis de las oraciones (alternar afirmación corta con desarrollo condicionado), sin caer en picado artificial ni párrafos fotocopia.
   - Retirar rayas (`—`) innecesarias usando coma, dos puntos, punto y coma, paréntesis o punto y seguido según la voz y el idioma.
   - Limpiar marcas técnicas/tipográficas anómalas (espacios invisibles, NBSP sueltos, comillas mezcladas o `…` inconsistente).
+  - En *working papers* e informes técnicos, separar prosa narrativa de trazabilidad (cero monoespaciado, rutas de archivo o códigos internos en el cuerpo; ver sección de Working Paper en [referencias/registros.md](referencias/registros.md)).
 
 **Hecho cuando:** el texto completo se leyó de punta a punta sin haber cambiado un hecho ni una conclusión, y cada modificación responde a una regla concreta o a la ficha de voz.
 
