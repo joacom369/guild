@@ -96,11 +96,12 @@ Cuando un caso de `evals/piso.json` queda bajo el piso deseado (por ejemplo `pro
 1. Juntar 3 a 5 paráfrasis realistas *near-miss* (pedidos positivos que deberían disparar sin copiar la letra de `evals/`, más parecidos negativos que no deberían).
 2. Diagnosticar por qué falla el disparo: disparador al final del párrafo, rama faltante o vocabulario que compite con otro oficio.
 3. Proponer el ajuste exacto de `description:` al usuario (`foreman` regla 5; **nunca editar en silencio** porque invalida `description_sha256`), manteniendo el caso negativo y sin `": "` suelto.
-4. Con la aprobación, correr las pruebas de disparo (`claude plugin eval` en Claude Code; en Antigravity todavía no hay runner equivalente) y actualizar el piso con `python empaquetar.py --piso <skill>`.
+4. Con la aprobación, correr las pruebas de disparo (`claude plugin eval` en Claude Code, o el runner agnóstico `foundry/scripts/eval_skills.py disparo`, compatible con el esquema de `empaquetar.py`) y actualizar el piso con `python empaquetar.py --piso <skill>`.
 
 ## Análisis de errores y suite E2E (opt-in)
 
 - **Análisis de errores sobre sesiones reales:** pide permiso previo al usuario declarando qué sesiones se leerán y el costo estimado (`foreman` regla 6). Se revisa una muestra acotada de fallas, se clasifican las causas concretas en categorías binarias (pasa / falla, nunca escalas blandas 1–5) y las fallas repetidas se convierten en reglas o casos de prueba propuestos en `IDEAS.md`.
+- **Evals agnósticos, A/B ciego y ablación (`foundry/scripts/eval_skills.py`):** corre `disparo` (compatible con `empaquetar.py --piso`), `ab` (comparación ciega entre dos versiones de una skill con veredicto `SHIP`/`DROP`/`TIE`) y `ablacion` (plan por secciones y detección de reglas con *lift cero*).
 - **Suite E2E determinista (`foundry/scripts/eval_e2e.py`):** prueba sin gasto de tokens la cadena `quarry` (`ficha.py`) → `assay` (`corrida.py`) → `hallmark` (`cifras.py`, 0 huérfanas + rechazo de cifra inventada) → `foreman` (`pulso.py --cierre --estricto`). Corre en CI junto con `--autoprueba` de `pulso.py`, `guardia_secretos.py` y `chequeo_rapido.py`.
 - **Rúbricas conductuales de `foreman` (`foreman/evals/conducta/`):** escenarios binarios (corte `herald` bajo «vía libre», retorno tras `hallmark` «no sale», cierre con matriz de decisiones, corte de método sin vía libre) para revisar comportamiento sin inflar el costo diario.
 - **Presupuesto del índice siempre cargado (`auditar_gremio.py`):** además de medir bytes/tokens de `AGENTS.md` + `description` activas, emite aviso si supera `18.000 B`.

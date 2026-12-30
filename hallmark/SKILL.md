@@ -43,6 +43,7 @@ enteros de un dígito, que se listan sin verificar).
 - `--decimal` es obligatorio: «1.234» es otro número según el separador, y no se adivina.
 - Los sufijos (mil, M, MM) no se escalan solos; se declaran con `--escala`.
 - `--ignorar <regex>` (repetible) excluye números no analíticos en el entregable (normas, secciones, marcas de eje); queda informado en la cabecera.
+- *Zero-work guard:* falla cerrado (`rc=2`) si las fuentes o el entregable aportan 0 cifras verificables; usar `--permitir-vacio` sólo cuando corresponda.
 - Cada huérfana se resuelve: o sale de un cálculo que hay que agregar a las salidas, o está mal. Una cifra que el
   texto deriva a mano («la diferencia es 12 %») también es huérfana hasta que su cálculo esté en las salidas.
 - Límite: una cifra corta encuentra pareja con facilidad. Para las que importan, mirá en qué archivo y fila apareció.
@@ -56,6 +57,7 @@ enteros de un dígito, que se listan sin verificar).
 - Conteos antes y después de cada cruce y de cada filtro, con la explicación de la diferencia.
 - Porcentajes que suman 100 (o la razón por la que no).
 - Unidades, período y base iguales en todo el entregable.
+- **Control positivo y *zero-work guard*:** todo control ejecutable debe poder fallar; comprobar `n > 0` ítems evaluados y correr al menos una falla sembrada o intervención activa que cambie el resultado antes de creerle a un «ok».
 
 Un control así es un `assert` o una tabla con una columna «diferencia» que tiene que dar cero (o sólo redondeo). Si
 el proyecto ya tiene pruebas o un control de paridad, se corren y su resultado se informa tal como salió.

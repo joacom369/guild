@@ -32,6 +32,14 @@ Un trabajo complejo se diseña de izquierda a derecha con seis piezas:
 - **Clearing y checkpoint intra-sesión:** en sesiones largas o antes de compactar, asentar tramo, rutas/hashes verificados, decisiones y bloqueos en `ESTADO.md` y purgar/no arrastrar salidas crudas viejas de herramientas en el hilo para evitar *context rot* (el mecanismo de compactación vive en cada adaptador).
 - **Laboratorio vs producción:** prototipar, correr en muestra y verificar visualmente antes de tocar el repositorio o entorno definitivo.
 
+### Integrador serializado para código en paralelo
+
+Aplica sólo cuando varios constructores de código corren en paralelo (`worktree`, `workspace: share` o `swarm`). Nunca reemplaza la aprobación humana (`herald` y `foreman` regla 5):
+
+1. **Escritor único (`sole writer`):** sólo el integrador escribe en la rama de integración; las ramas de trabajo nunca se mezclan directamente entre sí.
+2. **Lotes chicos (`<= 3`) y núcleo solo (`Core solo`):** integrar como máximo 3 cambios independientes por lote; los cambios sobre archivos o contratos centrales corren solos.
+3. **SHA exacto + `git bisect` fail-closed:** correr la verificación sobre el SHA exacto del lote; si falla, aislar con `git bisect` (sin *silent skips*), rebotar únicamente el cambio culpable y aterrizar los limpios.
+
 ## 3. Ficha canónica de nodos por oficio
 
 | Oficio | Tipo de nodo | Concepto operativo | Entrada mínima | Salida / Contrato | Falla / Retorno | Idempotencia / Pausa |

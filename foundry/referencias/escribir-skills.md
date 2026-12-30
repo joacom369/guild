@@ -56,6 +56,8 @@ Se repite como palabra, no como explicación, y ancla la misma conducta cada vez
 
 ## Podar
 
+- **La mecánica vive en código; las skills guardan sólo juicio durable:** tradeoffs, defaults, invariantes duros y barras de verificación. Toda validación mecánica (formato, esquema, conteos, codificación) va a tipos, hooks o scripts que fallen fuerte, no a párrafos.
+- **Validar ediciones con A/B ciego y ablación:** ante cambios grandes o al podar una skill extensa, usar `foundry/scripts/eval_skills.py` (`disparo`, `ab` y `ablacion`): comparar v1 contra v2 con juez ciego sobre tareas reales de fricción y borrar toda regla o sección con *lift cero*.
 - **Un dueño por regla:** cada significado en un solo lugar; los demás apuntan. Una copia se desvía (pasó con la
   tabla del ciclo en el mapa).
 - **El entorno también es fuente:** no copies lo que ya dicen un script, una configuración o la ayuda de un comando.

@@ -23,6 +23,7 @@ No se ata el trabajo a una única plataforma ni se asume que un modelo gana en t
   2. un bug o diagnóstico bloquea la ejecución tras 2 intentos en la misma familia;
   3. se cierra una ronda grande con auditoría independiente (`hallmark` nivel 3).
 - **NO activar en tareas rutinarias:** usar **1 productor + control determinista** (`corrida.py`, `cifras.py`, tests). Poner dos modelos a competir por costumbre duplica cuota sin mejorar el piso.
+- **Cegamiento doble en *bake-off* crítico:** cuando se lanzan 2 constructores independientes (familia A vs. familia B), no se ven entre sí y el revisor independiente recibe ambas salidas anonimizadas (`A`/`B`, sin nombre de modelo ni plan); para ediciones de skills usar `foundry/scripts/eval_skills.py ab`.
 
 ## 4. Subagentes aislados vs. Equipos paralelos (`Agent Teams` / `swarm`)
 

@@ -95,6 +95,9 @@ foto con su ficha y perfil al llegar), `quarry`.
   que sembraste: datos simulados con parámetros conocidos (Monte Carlo), un caso
   de libro, una segunda implementación a mano. Y la contraprueba: sin señal
   sembrada, no debe declarar ganador.
+- **Prototipo falsador primero.** Ante una hipótesis, arquitectura o cambio
+  grande, correr primero la prueba mínima diseñada para *refutarla* sobre
+  fuentes primarias o muestra real antes de construir el sistema entero.
 - **Un resultado malo es información.** Se reporta tal cual (un acierto peor que
   una moneda, un VAN negativo). Si nada le gana al benchmark, se dice.
 - **Los controles tienen límite declarado.** Que los totales cierren no prueba

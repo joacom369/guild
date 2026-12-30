@@ -76,6 +76,12 @@ Si el entregable es en LaTeX, el mismo script puede generar un archivo de macros
    - calibración, si el modelo da probabilidades.
 4. **Verdad conocida** si el método es nuevo para el caso: datos simulados con el efecto sembrado tienen que
    recuperarlo, y sin efecto sembrado no debe aparecer.
+5. **Inyección de fallas mínima:** en un motor de cálculo o pipeline nuevo, sembrar al menos una falla conocida
+   (signo invertido, filtro roto o dato alterado) y comprobar que las pruebas fallan antes de confiar en los
+   resultados.
+6. **Benchmarks intercalados (`ABBA`):** cuando se mide tiempo o memoria entre dos implementaciones (`A` vs. `B`),
+   alternar `A → B → B → A` (no bloques separados `AAAA` luego `BBBB`) para cancelar deriva térmica o carga del
+   equipo, y reportar mediana y rango.
 
 Para controles específicos de modelos causales, espaciales, *conformal prediction*, *foundation models* y paridad multi-motor, ver [referencias/frontera-modelado.md](referencias/frontera-modelado.md).
 

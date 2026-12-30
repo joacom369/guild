@@ -244,6 +244,8 @@ def main():
     p.add_argument("--escala", type=float, action="append", default=[])
     p.add_argument("--ignorar", action="append", default=[],
                    help="expresión regular a ignorar en el entregable (repetible)")
+    p.add_argument("--permitir-vacio", action="store_true",
+                   help="permite pasar cuando fuentes o entregable aportan 0 cifras verificables")
     p.add_argument("--todas", action="store_true", help="lista también las encontradas")
     a = p.parse_args()
 
@@ -294,6 +296,17 @@ def main():
             print()
     if grupos["triviales"]:
         print("Triviales (no verificadas): " + ", ".join(sorted({t for t, *_ in grupos["triviales"]})))
+    if not a.permitir_vacio:
+        if len(valores) == 0:
+            print("Corte zero-work: las fuentes no aportaron valores numéricos verificables (0).", file=sys.stderr)
+            sys.exit(2)
+        verificadas = len(grupos["encontradas"]) + len(grupos["huérfanas"]) + len(grupos["ambiguas"])
+        if verificadas == 0:
+            print(
+                "Corte zero-work: 0 cifras no triviales verificadas en el entregable; usá --permitir-vacio sólo si corresponde.",
+                file=sys.stderr,
+            )
+            sys.exit(2)
     sys.exit(1 if grupos["huérfanas"] or grupos["ambiguas"] else 0)
 
 

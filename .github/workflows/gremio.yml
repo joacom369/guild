@@ -21,7 +21,11 @@ concurrency:
 
 jobs:
   controlar:
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
     steps:
       - name: Código del pull request
         if: github.event_name == 'pull_request'
@@ -40,34 +44,36 @@ jobs:
           python-version: "3.12"
 
       - name: Autoprueba del auditor
-        run: python3 foundry/scripts/auditar_gremio.py --autoprueba
+        run: python foundry/scripts/auditar_gremio.py --autoprueba
 
       - name: Autoprueba del corrector
-        run: python3 foundry/scripts/corregir_gremio.py --autoprueba
+        run: python foundry/scripts/corregir_gremio.py --autoprueba
 
-      - name: Autopruebas harness foreman y E2E
+      - name: Autopruebas harness foreman, eval_skills y E2E
         run: |
-          python3 foreman/scripts/pulso.py --autoprueba
-          python3 adaptadores/ejemplos/hooks/guardia_secretos.py --autoprueba
-          python3 adaptadores/ejemplos/hooks/chequeo_rapido.py --autoprueba
-          python3 foundry/scripts/eval_e2e.py
+          python foreman/scripts/pulso.py --autoprueba
+          python adaptadores/ejemplos/hooks/guardia_secretos.py --autoprueba
+          python adaptadores/ejemplos/hooks/chequeo_rapido.py --autoprueba
+          python foundry/scripts/eval_skills.py --autoprueba
+          python foundry/scripts/eval_e2e.py
 
       - name: Corregir enlaces del índice
-        if: github.event_name != 'push' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
-        run: python3 foundry/scripts/corregir_gremio.py --aplicar
+        if: matrix.os == 'ubuntu-latest' && github.event_name != 'push' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+        run: python foundry/scripts/corregir_gremio.py --aplicar
 
       - name: Auditor estricto
+        shell: bash
         run: |
-          python3 foundry/scripts/auditar_gremio.py --estricto || {
+          python foundry/scripts/auditar_gremio.py --estricto || {
             echo "Corte: quedó un error. Este job no edita descriptions, pisos ni dueños."
             exit 1
           }
 
       - name: Empaquetar
-        run: python3 empaquetar.py
+        run: python empaquetar.py
 
       - name: Subir la corrección mecánica
-        if: success() && github.event_name != 'push'
+        if: success() && matrix.os == 'ubuntu-latest' && github.event_name != 'push'
         env:
           EVENT: ${{ github.event_name }}
           HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}

@@ -32,7 +32,7 @@ alternativas y lo que no se sabe. Si el proyecto tiene reglas propias (su archiv
    | **Confidencialidad** | ¿Dónde quedan los datos y quién los ve? | Saca precios, nombres o datos sensibles a un lugar no autorizado. |
 
 4. **Veredicto**, uno de tres, con el motivo en una línea:
-   - **Aplica:** pasa los filtros; decir con qué se valida (benchmark ingenuo, verdad conocida, fuera de muestra).
+   - **Aplica:** pasa los filtros; decir con qué se valida (benchmark ingenuo, verdad conocida, fuera de muestra). Si el costo de construcción es alto o el supuesto clave es frágil, recomendar empezar por un **prototipo falsador** (`provenance`) antes de escalar.
    - **No aplica:** qué filtro falla y qué conviene en su lugar.
    - **Todavía no:** qué falta (dato, definición, n, permiso) y qué haría falta para que aplique.
 
