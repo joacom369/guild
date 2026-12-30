@@ -123,6 +123,31 @@ def _estado_proyecto(proyecto, hoy_str):
     return {"existe": True, "ultimo_tramo": ultimo, "tramo_hoy": hoy_str in tramos}
 
 
+def _lecciones_shift_left(ruta, umbral=2):
+    if not ruta.exists():
+        return []
+    try:
+        datos = json.loads(ruta.read_text(encoding="utf-8", errors="replace"))
+    except (json.JSONDecodeError, OSError):
+        return []
+    if not isinstance(datos, list):
+        return []
+    candidatas = []
+    for item in datos:
+        if not isinstance(item, dict) or item.get("estado") != "activa":
+            continue
+        historia = item.get("historia") or []
+        reps = sum(1 for h in historia if isinstance(h, dict) and h.get("resultado") == "repitio")
+        if reps >= umbral:
+            candidatas.append({
+                "id": item.get("id", "?"),
+                "duena": item.get("duena", "?"),
+                "repeticiones": reps,
+                "leccion": item.get("leccion", ""),
+            })
+    return candidatas
+
+
 def relevar(registros, proyecto=None, hoy=None):
     hoy = hoy or date.today()
     hoy_str = hoy.isoformat()
@@ -132,6 +157,7 @@ def relevar(registros, proyecto=None, hoy=None):
     deleg = _delegaciones(reg / "DELEGACIONES.md", hoy_str)
     proyectos = _proyectos_ambiente(reg / "ambiente.md")
     proj = _estado_proyecto(proyecto, hoy_str) if proyecto else None
+    sl = _lecciones_shift_left(reg / "LECCIONES.json")
     return {
         "hoy": hoy_str,
         "ideas_activas": len(ideas["activas"]),
@@ -141,6 +167,7 @@ def relevar(registros, proyecto=None, hoy=None):
         "delegaciones": deleg,
         "proyectos_rotos": [x["nombre"] for x in proyectos if not x["existe"]],
         "proyectos_sin_estado": [x["nombre"] for x in proyectos if x["existe"] and not x["estado"]],
+        "shift_left_candidatas": sl,
         "proyecto": proj,
     }
 
@@ -156,6 +183,9 @@ def mensaje_corto(d):
         partes.append(f"medición vencida ({nombres})")
     if d["proyectos_rotos"]:
         partes.append(f"carpetas ausentes en ambiente.md: {', '.join(d['proyectos_rotos'])}")
+    sl = d.get("shift_left_candidatas") or []
+    if sl:
+        partes.append(f"{len(sl)} lección(es) repetida(s) para Shift Left ({', '.join(x['id'] for x in sl)})")
     if not partes:
         return ""
     return "foreman: " + " · ".join(partes) + "."
@@ -193,6 +223,28 @@ def autoprueba():
             f"- Proyectos (nombre → carpeta):\n  - OkProj → {proj}\n  - Ghost → {Path(tmp) / 'NoExiste'}\n",
             encoding="utf-8",
         )
+        (reg / "LECCIONES.json").write_text(
+            json.dumps([
+                {
+                    "id": "una-vez",
+                    "estado": "activa",
+                    "duena": "assay",
+                    "leccion": "No debe disparar",
+                    "historia": [{"fecha": "2026-12-20", "resultado": "repitio"}],
+                },
+                {
+                    "id": "dos-veces",
+                    "estado": "activa",
+                    "duena": "foreman",
+                    "leccion": "Sí debe disparar",
+                    "historia": [
+                        {"fecha": "2026-12-20", "resultado": "repitio"},
+                        {"fecha": "2026-12-21", "resultado": "repitio"},
+                    ],
+                },
+            ], ensure_ascii=False),
+            encoding="utf-8",
+        )
         d = relevar(reg, proyecto=proj, hoy=date(2026, 12, 11))
         if d["ideas_activas"] != 2:
             fallos.append(f"ideas_activas={d['ideas_activas']} != 2")
@@ -204,6 +256,11 @@ def autoprueba():
             fallos.append(f"hoy_incompletas={d['delegaciones']['hoy_incompletas']} != 1")
         if d["proyectos_rotos"] != ["Ghost"]:
             fallos.append(f"proyectos_rotos={d['proyectos_rotos']}")
+        sl_ids = [x["id"] for x in d["shift_left_candidatas"]]
+        if sl_ids != ["dos-veces"]:
+            fallos.append(f"shift_left_candidatas={sl_ids} != ['dos-veces']")
+        if "dos-veces" not in mensaje_corto(d):
+            fallos.append("mensaje_corto no incluyó shift_left_candidatas")
         if not mensaje_corto(d):
             fallos.append("mensaje_corto vacío")
         (proj / "ESTADO.md").write_text("# Estado\n\n## Tramos\n- 2026-12-11 · ok · nada\n", encoding="utf-8")
