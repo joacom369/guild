@@ -91,6 +91,9 @@ def autoprueba():
 
 
 def main():
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
     if "--autoprueba" in sys.argv[1:]:
         return autoprueba()
     crudo = sys.stdin.read().strip()

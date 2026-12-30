@@ -182,6 +182,9 @@ def autoprueba():
 
 
 def main(argv):
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
     if "--autoprueba" in argv:
         return autoprueba()
     raiz = raiz_por_defecto()

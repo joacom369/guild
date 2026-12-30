@@ -211,6 +211,9 @@ def subir_piso(nombre, modelo="sonnet"):
 
 
 def main(argv=None):
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
     args = sys.argv[1:] if argv is None else list(argv)
 
     if args[:1] == ["--piso"]:

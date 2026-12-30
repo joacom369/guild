@@ -20,13 +20,16 @@ GUARDIA = RAIZ / "adaptadores" / "ejemplos" / "hooks" / "guardia_secretos.py"
 
 
 def _correr(cmd, debe_andar=True, entrada=None):
-    r = subprocess.run(cmd, input=entrada, capture_output=True, text=True)
+    r = subprocess.run(cmd, input=entrada, capture_output=True, text=True, encoding="utf-8", errors="replace")
     if debe_andar and r.returncode != 0:
         raise AssertionError(f"Falló {cmd}: rc={r.returncode}\n{r.stdout}\n{r.stderr}")
     return r
 
 
 def main():
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
     hoy = date.today().isoformat()
     with tempfile.TemporaryDirectory() as tmp:
         t = Path(tmp)
