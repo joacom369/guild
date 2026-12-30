@@ -57,3 +57,6 @@ Cada hallazgo se verifica antes de aceptarlo:
 | No se puede decidir | Va al acta como abierto y se le muestra al usuario |
 
 Si el auditor y tu diagnóstico discrepan y los dos tienen evidencia, se reportan los dos. No se elige el cómodo.
+
+- **Bloqueo sólo por repro vivo o violación verificable:** en código, scripts, modelos o interfaces, un hallazgo bloqueante (*rompe* o *cambia una cifra*) requiere reproducción ejecutable viva (comando, caso mínimo o captura) o violación verificable contra el pedido/fuentes; las opiniones sin repro se rotulan como *juicio* no bloqueante.
+- **Tope de rondas (`1 a 2 rondas máx.`):** el intercambio constructor↔auditor tiene un máximo de 2 rondas; si un hallazgo sigue abierto tras la ronda 2 con evidencia de ambos lados, no se abre una tercera ronda y sube al acta para decisión del usuario.
