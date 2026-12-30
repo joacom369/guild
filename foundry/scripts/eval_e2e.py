@@ -130,7 +130,28 @@ def main():
         )
         assert r_sec_mal.returncode == 2, f"guardia_secretos debía devolver rc=2 ante .env, dio {r_sec_mal.returncode}"
 
-    print("EVAL_E2E_OK: quarry -> assay -> hallmark (0 huérfanas + rechazo 9.999) -> foreman cierre + trayectoria + guardrails")
+        # 8. Zero-work guards en cifras.py: 0 cifras verificables o fuentes vacías deben fallar salvo --permitir-vacio
+        informe_sin_cifras = t / "informe_sin_cifras.md"
+        informe_sin_cifras.write_text("Resumen sin cifras en 2026 con 3 puntos.\n", encoding="utf-8")
+        r_zw_ent = _correr(
+            [sys.executable, str(CIFRAS), str(informe_sin_cifras), "--fuentes", str(corr_dirs[0]), "--decimal", ","],
+            debe_andar=False,
+        )
+        assert r_zw_ent.returncode != 0, "cifras.py debía fallar con 0 cifras verificables sin --permitir-vacio"
+        _correr([
+            sys.executable, str(CIFRAS), str(informe_sin_cifras),
+            "--fuentes", str(corr_dirs[0]), "--decimal", ",", "--permitir-vacio",
+        ])
+
+        fuentes_vacias = t / "fuentes_vacias"
+        fuentes_vacias.mkdir()
+        r_zw_src = _correr(
+            [sys.executable, str(CIFRAS), str(informe_ok), "--fuentes", str(fuentes_vacias), "--decimal", ","],
+            debe_andar=False,
+        )
+        assert r_zw_src.returncode != 0, "cifras.py debía fallar con fuentes vacías sin --permitir-vacio"
+
+    print("EVAL_E2E_OK: quarry -> assay -> hallmark (0 huérfanas + rechazo 9.999 + zero-work) -> foreman cierre + trayectoria + guardrails")
 
 
 if __name__ == "__main__":
