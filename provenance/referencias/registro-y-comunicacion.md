@@ -17,7 +17,7 @@
 
 Cada registro persistente guarda una clase distinta de memoria y tiene una regla de limpieza:
 
-- **Semántica** (hechos estables y restricciones vigentes): `ESTADO.md` («Dónde estamos», «Decisiones»), `~/.foreman/ambiente.md` y `DESIGN.md`. Si algo cambia, se actualiza en su lugar; no se acumulan contradicciones.
+- **Semántica** (hechos estables y restricciones vigentes): `ESTADO.md` («Dónde estamos», «Principios y metas», «Decisiones»), `~/.foreman/ambiente.md` y `DESIGN.md`. Si algo cambia, se actualiza en su lugar; no se acumulan contradicciones.
 - **Episódica** (qué pasó en un tramo o corrida concreta): `ESTADO.md` («Tramos», «Cifras publicadas que cambiaron»), `DELEGACIONES.md`, `LENTES.md`, `ESCRITURAS.md`, `FICHA.json` y `CORRIDA.json`. Si `ESTADO.md` pasa de una pantalla, los tramos viejos se archivan.
 - **Procedural** (qué ajustar en el método o en las skills): `IDEAS.md`. Un episodio aislado nunca se promueve solo a regla permanente: requiere patrón repetido o falla clara y aprobación del usuario (`foreman` regla 5).
 - **Aislamiento de frentes:** nunca cruzar memoria o registros de proyectos laborales y personales salvo instrucción explícita.
@@ -65,6 +65,10 @@ pasa de una pantalla, lo viejo se archiva.
 
 ## Dónde estamos
 Una o dos líneas: qué está hecho, qué está a medias, qué sigue.
+
+## Principios y metas (juicio durable)
+- Principios (tradeoffs, defaults, invariantes duros): …
+- Metas y barras de verificación por subsistema: …
 
 ## Decisiones
 | Fecha | Qué | Antes | Ahora | Por qué | Quién |
